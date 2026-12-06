@@ -68,7 +68,7 @@ FREE SATELLITES (add)
        /free/index.html
        /free/satellite-starter.html
        ...
-       Live: https://next-xus.net/nextxus-agent-zero/free/
+       Live: https://next-xus.net/nextxus-agent-zero/
 
   C. Google Drive folder = file cabinet + markdown source
 ```

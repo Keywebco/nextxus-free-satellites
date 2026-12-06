@@ -118,7 +118,7 @@ Additional internal pillar:
 
 Mirrors deployed for survivability — "Many shores, one light":
 
-- **GitHub Pages**: https://keywebco.github.io/nextxus-free-satellites/
+- **GitHub Pages**: https://next-xus.info/
 - **Vercel**: https://nextxus-free-satellites.vercel.app/
 - **Netlify**: https://gregarious-buttercream-1210d2.netlify.app/
 - **Cloudflare**: Coming Soon

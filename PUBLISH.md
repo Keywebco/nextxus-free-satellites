@@ -34,18 +34,18 @@ These stay as the paid / Emergent operational pillars:
 
 | Domain | Role | Sovereign repo |
 |--------|------|----------------|
-| https://nextxus.online | Cathedral / Core | Keywebco/nextxus-online-sovereign |
-| http://nextxus.org | Archive / Library | Keywebco/nextxus-org-sovereign |
-| https://nextxus.studio | Aria Sanctuary | Keywebco/nextxus-studio-sovereign |
-| https://nextxus.help | University | Keywebco/nextxus-help-sovereign |
-| https://nextxus.space | Space / Axiom pillar | Keywebco/nextxus-space-sovereign |
+| https://next-xus.org/core/ | Cathedral / Core | Keywebco/nextxus-online-sovereign |
+| https://next-xus.net/nextxus-org-sovereign/ | Archive / Library | Keywebco/nextxus-org-sovereign |
+| https://next-xus.net/nextxus-studio-sovereign/ | Aria Sanctuary | Keywebco/nextxus-studio-sovereign |
+| https://next-xus.net/nextxus-help-sovereign/ | University | Keywebco/nextxus-help-sovereign |
+| https://next-xus.net/nextxus-space-sovereign/ | Space / Axiom pillar | Keywebco/nextxus-space-sovereign |
 
 Also leave these as they are unless you *add* a `/free/` path:
 
 - https://github.com/Keywebco/nextxus-emmy-board
 - https://github.com/Keywebco/nextxus-unified-storefront
 - https://github.com/Keywebco/nextxus-agent-zero  
-  Live Pages: https://keywebco.github.io/nextxus-agent-zero/
+  Live Pages: https://next-xus.net/nextxus-agent-zero/
 
 **Emergent rule:** never replace `index.html` on a custom-domain pillar with these satellite files.
 
@@ -59,7 +59,7 @@ CATHEDRAL (keep)
 
 FREE SATELLITES (add)
   A. New repo: Keywebco/nextxus-free-satellites
-       GitHub Pages  → https://keywebco.github.io/nextxus-free-satellites/
+       GitHub Pages  → https://next-xus.info/
        Vercel        → https://nextxus-free-satellites.vercel.app
        Netlify       → https://nextxus-free-satellites.netlify.app
        Cloudflare    → https://nextxus-free-satellites.pages.dev
@@ -68,7 +68,7 @@ FREE SATELLITES (add)
        /free/index.html
        /free/satellite-starter.html
        ...
-       Live: https://keywebco.github.io/nextxus-agent-zero/free/
+       Live: https://next-xus.net/nextxus-agent-zero/free/
 
   C. Google Drive folder = file cabinet + markdown source
 ```
@@ -105,7 +105,7 @@ DO NOT replace nextxus.online, .org, .studio, .help, .space homepages.
 6. Connect the same repo to Cloudflare Pages (no build, output empty)
 7. Optional: copy the 7 HTML files into Keywebco/nextxus-agent-zero/free/
 8. Optional: add a small "Free Satellites" link on each pillar footer
-   pointing to https://keywebco.github.io/nextxus-free-satellites/
+   pointing to https://next-xus.info/
 9. Report back the four live URLs.
 ```
 
@@ -136,7 +136,7 @@ Drive preview links usually cannot be fetched by the satellite. Raw GitHub text 
 2. Upload files to root → Commit
 3. Settings → Pages → Deploy from branch `main` → folder `/ (root)` → Save
 4. Wait ~2 minutes
-5. Open: `https://keywebco.github.io/nextxus-free-satellites/`
+5. Open: `https://next-xus.info/`
 
 ### D. Vercel
 
@@ -209,7 +209,7 @@ If the loader is blocked, the embedded critical set still renders. That is DIR-0
 Add one line on each Cathedral footer:
 
 ```html
-<a href="https://keywebco.github.io/nextxus-free-satellites/">Free Satellites</a>
+<a href="https://next-xus.info/">Free Satellites</a>
 ```
 
 ---

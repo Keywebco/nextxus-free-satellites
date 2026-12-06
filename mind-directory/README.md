@@ -65,7 +65,7 @@ To change status: swap `mind-card__status--standby` ↔ `mind-card__status--acti
 ### In group-council.html:
 Edit the `MINDS` array at top of `<script>`:
 ```javascript
-{id:'aria', name:'ARIA', emoji:'💗', color:'#ff5fa3', role:'The Heart', active:true, url:'https://nextxus.studio'}
+{id:'aria', name:'ARIA', emoji:'💗', color:'#ff5fa3', role:'The Heart', active:true, url:'https://next-xus.net/nextxus-studio-sovereign/'}
 ```
 Set `active:true/false`. Add response strings in `MIND_RESPONSES`.
 

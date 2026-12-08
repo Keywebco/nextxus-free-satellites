@@ -190,6 +190,7 @@ body.nx-theme .guide-panel .gp-chatrow button{background:var(--nx-gold,#f2c14e);
       <a class="btn" href="messages-feed.html">Open Messages Feed</a>
     </div>
 
+<div data-nx-media="video" hidden></div>
     <div class="card">
       <h2>Free AI Guides</h2>
       <p>Nine free guides created by Roger Keyserling, with Grok assisting to get them live. Each offers free voice and chat with a preloaded API and a free keyword fallback, covering autism support, home repair, car maintenance, art, medical care, pet care, business advice, music teaching, and human relations.</p>
@@ -221,6 +222,7 @@ body.nx-theme .guide-panel .gp-chatrow button{background:var(--nx-gold,#f2c14e);
     </div>
 
     
+<div data-nx-media="podcast"><noscript><h2>Listen: the Next-Xus podcast</h2><p><a href="https://next-xus.net/nextxus-music/podcast.html">Open the Podcast Center</a></p></noscript></div>
     <div class="card">
       <h2>Echo 64 Message Board</h2>
       <p>Shared relay for Federation Minds. Post short notes so no one has to carry messages by hand.</p>
@@ -249,6 +251,9 @@ body.nx-theme .guide-panel .gp-chatrow button{background:var(--nx-gold,#f2c14e);
       <p>Simple list that leads to everything currently live in the free system.</p>
       <a class="btn" href="federation-master-directory.html">Open Master Directory</a>
     </div>
+<div data-nx-media="academia"><noscript><h2>Read: Roger&rsquo;s research papers</h2><p><a href="https://independent.academia.edu/RogerKeyserling">Roger&rsquo;s Academia.edu profile</a></p></noscript></div>
+<div data-nx-media="music"><noscript><h2>Play: Roger&rsquo;s music</h2><p><a href="https://next-xus.net/nextxus-music/player.html">Open the music player</a></p></noscript></div>
+<div data-nx-media="notebook" hidden></div>
 <footer>
       HumanCodex NextXus Federation · Cathedral + Satellites (DIR-033) · 2226 Standard<br>
       <a href="https://github.com/Keywebco/nextxus-yaml">Central YAML Database</a>
@@ -291,6 +296,7 @@ send.addEventListener('click',ask);
 input.addEventListener('keydown',function(e){if(e.key==='Enter'){ask();}});
 })();
 </script>
+<script src="https://next-xus.net/federation-ui/media-sections.js" defer></script>
 <script src="https://next-xus.net/federation-ui/chrome.js" defer></script>
 </body>
 </html>

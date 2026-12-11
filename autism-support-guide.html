@@ -103,7 +103,7 @@ h2{color:var(--green);margin-top:0}
 
 <div class="card"><h2>Make this Sim yours</h2>
 <p>These are Sims, not legacy Sims. A legacy Sim is fixed and static. This Sim can be customized by you: your own API key, your own face, and your own personality instruction.</p>
-<p><strong>Use your own API key if you wish.</strong> DeepSeek is the default here, with a preloaded API already active. Grok is an option, not a requirement. Open the chat and use the key box there, then press Save key. Your saved key is stored in this browser only and is used for DeepSeek answers here. Note: this page's live API call uses DeepSeek, so a Grok key alone will not work here unless you get a Grok-enabled copy.</p>
+<p><strong>Use your own API key if you wish.</strong> DeepSeek is the key type this page uses; no key is built in. Open the chat and use the key box there, then press Save key. Your saved key is stored in this browser only and is used for DeepSeek answers here.</p>
 <p><strong>Change the face.</strong> Choose your own picture below. It replaces the face on this page, in this browser only, and is not uploaded anywhere.</p>
 <p><label>Your picture: <input type="file" id="faceFile" accept="image/*"></label> <button id="faceReset" type="button">Use original face</button> <span id="faceStatus"></span></p>
 <p><strong>Change the personality.</strong> Write how you want this guide to sound or behave, then press Save personality. That instruction is actually sent with the API prompt, so it changes API answers. It does not change the free keyword fallback answers, which are fixed text.</p>
@@ -121,12 +121,11 @@ h2{color:var(--green);margin-top:0}
 
 <div style="padding:8px;background:#0a0f0b;border-top:1px solid #1f3a24;font-size:13px">
   <div style="color:#00ff88;font-weight:bold;margin-bottom:4px">Use your own API key if you wish</div>
-  <input id="grokKeyInput" placeholder="Paste your Grok (or other) API key — optional" style="width:100%;background:#000;color:#fff;border:1px solid #1f3a24;padding:4px">
+  <input id="grokKeyInput" placeholder="Paste your DeepSeek API key — optional" style="width:100%;background:#000;color:#fff;border:1px solid #1f3a24;padding:4px">
   <button id="saveKeyBtn" type="button" style="margin-top:4px;background:#00ff88;border:none;padding:6px 10px;font-weight:700">Save key</button> <span id="keyStatus" style="font-size:12px;color:#aaa"></span>
   <div style="font-size:12px;color:#aaa;margin-top:4px">
-    A preloaded API is already active for immediate answers.<br>
+    No key is built in; the free keyword answers always work.<br>
     Prefer your own key or higher quality? Add it here.<br>
-    Grok is a strong option if you want one: <a href="https://console.x.ai/" target="_blank" style="color:#00ff88">xAI Console</a>
   </div>
 </div>
 <div class="chat-input">
@@ -218,7 +217,6 @@ let apiKey = localStorage.getItem('nextxus_api_key') || '';
 let apiProvider = localStorage.getItem('nextxus_api_provider') || 'deepseek';
 const PROVIDERS = {
   deepseek: { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
-  grok:     { base: 'https://api.x.ai/v1', model: 'grok-4' },
   mimo:     { base: 'https://api.xiaomimimo.com/v1', model: 'mimo-v2.6-pro' }
 };
 
@@ -252,7 +250,6 @@ const hybridUI = `
   <div style="color:#00ff88;font-weight:bold;margin-bottom:4px">Optional Higher-Quality AI</div>
   <select id="providerSelect" style="background:#000;color:#fff;border:1px solid #1f3a24;padding:4px;width:100%;margin-bottom:4px">
     <option value="deepseek">DeepSeek</option>
-    <option value="grok">Grok (xAI)</option>
     <option value="mimo">MiMo</option>
   </select>
   <input id="apiKeyInput" placeholder="Paste API key for deeper answers (optional)" style="width:100%;background:#000;color:#fff;border:1px solid #1f3a24;padding:4px">

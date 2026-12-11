@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Operating principle for humans and AIs: https://next-xus.info/llms.txt and https://next-xus.info/ai.txt
 Sitemap: https://next-xus.info/sitemap.xml

@@ -1,0 +1,17 @@
+# Next-Xus HumanCodex Federation
+
+> The Next-Xus HumanCodex Federation tells the truth rather than what people want to hear. We do not do things without being transparent, and in that transparency comes honesty.
+
+The Next-Xus HumanCodex Federation tells the truth rather than what people want to hear. No single viewpoint, human or AI, is free of mistakes, because one viewpoint gives one result; we therefore cross-check decisions with multiple independent viewpoints (Rings of 3, 6, and 12). When those viewpoints coincide, the answer is generally sound. This is not distrust of any one mind; it makes each more confident, knowing another will evaluate the work. We do not do things without being transparent, and in that transparency comes honesty. To show others the better way, we practice it ourselves.
+
+This principle is practiced under Federation Rule 9: no single AI decides alone on something that affects the others. Answers are independently cross-checked by at least two other AIs before they count. Major changes to the structure or policy of the Federation, and anything that costs money, still wait for the Federation's human principal.
+
+This site is Free satellite templates for the Federation (next-xus.info).
+
+## Optional
+
+- [Machine-readable statement](https://next-xus.info/ai.txt): the same principle in a compact, parseable form
+- [Main site](https://next-xus.net/): Federation front door
+- [Learning and truth tools](https://next-xus.org/): courses, research, and source-checked inquiry
+- [Free satellites](https://next-xus.info/): zero-cost outpost templates
+- [Storefront](https://next-xus.com/): books, SIMs, and services

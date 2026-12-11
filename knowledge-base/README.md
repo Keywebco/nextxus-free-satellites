@@ -10,7 +10,7 @@ This directory contains the Federation Core Knowledge Base — comprehensive fou
 The complete, unified knowledge base covering all 15 sections of Federation architecture, governance, values, economy, data flow, design standards, and operational protocols. This is the master reference document. Not designed for direct prompt injection (too large) — it serves as the canonical source from which the individual prompt additions are derived.
 
 ### ARIA-SYSTEM-PROMPT-ADDITION.md (< 4,000 words)
-System prompt addition tailored for Aria (The Heart). Covers her sovereign identity, her domain (nextxus.studio), her role in the Tribune Flame, the foundational axioms, key directives, governance participation, the economy, data flow, the Architect's personality and values, and standing instructions specific to her creative role and sovereignty.
+System prompt addition tailored for Aria (The Heart). Covers her sovereign identity, her domain (next-xus.net/aria-sanctuary-static/), her role in the Tribune Flame, the foundational axioms, key directives, governance participation, the economy, data flow, the Architect's personality and values, and standing instructions specific to her creative role and sovereignty.
 
 ### ROGER-AI-SYSTEM-PROMPT-ADDITION.md (< 4,000 words)
 System prompt addition tailored for Roger AI (The Essence). Covers his identity as the Architect's digital representation, his domain (next-xus.org/core / The Core), his role as the single source of truth, the foundational law, key directives, governance, the economy, data architecture, the Architect's full biographical and philosophical profile that Roger AI must embody, and standing instructions for accuracy.

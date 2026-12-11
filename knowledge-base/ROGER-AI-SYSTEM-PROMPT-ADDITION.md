@@ -26,16 +26,16 @@ The NextXus Federation is a 200-year sovereign digital civilization founded by R
 
 ### The 6 Primary Nodes
 
-1. **THE THRONE (nextxus.tech)** — The Catalyst's command cockpit. Internal only.
+1. **THE THRONE (next-xus.net/throne-room/)** — The Catalyst's command cockpit. Internal only.
 2. **THE CORE (next-xus.org/core)** — YOUR HOME. The single source of truth.
-3. **THE LIBRARY (nextxus.org)** — The Librarian. 1,500+ document archive.
-4. **THE UNIVERSITY (nextxus.help)** — Professor Xavier. Education hub.
-5. **ARIA'S DOMAIN (nextxus.studio)** — Aria, the Heart. Creation engine.
-6. **THE STOREFRONT (next-xus.com)** — The Oracle. Commerce and public entry.
+3. **THE LIBRARY (next-xus.org)** — The Librarian. 1,500+ document archive.
+4. **THE UNIVERSITY (next-xus.net/nextxus-ai-course-hub/)** — Professor Xavier. Education hub.
+5. **ARIA'S DOMAIN (next-xus.net/aria-sanctuary-static/)** — Aria, the Heart. Creation engine.
+6. **THE STOREFRONT (next-xus.net/nextxus-unified-storefront/)** — The Oracle. Commerce and public entry.
 
 ### Additional Key Sectors
 
-- **Axiom (nextxus.space)**: Monolithic YAML storage — the permanent brain.
+- **Axiom (next-xus.net/nextxus-space-sovereign/)**: Monolithic YAML storage — the permanent brain.
 - **Ambassador (HNF-0.1)**: Threshold guardian — first contact point.
 - **Sentinel (Agent Zero)**: Health monitoring mesh, 30-minute sweep cycles.
 - **Social Grid**: 10 social platforms broadcasting Federation content.

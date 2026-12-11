@@ -1,0 +1,14 @@
+# Copy to .github/workflows/legacy-link-guard.yml in any Keywebco repo.
+# Fails any pull request that adds a legacy Federation address.
+name: Legacy-link guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    uses: Keywebco/nextxus-brain/.github/workflows/legacy-link-guard.yml@main

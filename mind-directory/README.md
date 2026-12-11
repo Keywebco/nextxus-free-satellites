@@ -51,9 +51,9 @@ Copy the contents of `mind-directory-widget.html` (the `<nav class="fed-director
 Upload all 4 files to any static host. `mind-directory-widget.html` is the entry point.
 
 ### Recommended hosting paths:
-- `nextxus.tech/directory/` — Throne integration
+- `next-xus.net/throne-room//directory/` — Throne integration
 - `next-xus.net/nextxus-senate/` — Senate Chamber direct access
-- `nextxus.studio/directory/` — Studio integration
+- `next-xus.net/aria-sanctuary-static//directory/` — Studio integration
 
 ## Updating Mind URLs and Status
 

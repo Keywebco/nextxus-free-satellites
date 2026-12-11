@@ -39,7 +39,7 @@
   ],
   "pillars": [
     {
-      "domain": "nextxus.online",
+      "domain": "next-xus.org/core/",
       "name": "Core / Command",
       "purpose": "Single source of truth; all content flows through Core",
       "role": "primary_hub",
@@ -47,28 +47,28 @@
       "retired_note": "Retired 2026-11-20 by Roger Keyserling: legacy Emergent site, content folded into next-xus.net, next-xus.biz and the GitHub copies."
     },
     {
-      "domain": "nextxus.studio",
+      "domain": "next-xus.net/aria-sanctuary-static/",
       "name": "Studio",
       "purpose": "Creative production, media, art, music",
       "role": "creative_hub",
       "status": "active"
     },
     {
-      "domain": "nextxus.org",
+      "domain": "next-xus.org",
       "name": "Organization",
       "purpose": "Community, governance, public-facing mission",
       "role": "community_hub",
       "status": "active"
     },
     {
-      "domain": "next-xus.com",
+      "domain": "next-xus.net/nextxus-unified-storefront/",
       "name": "Commerce / Storefront",
       "purpose": "Sovereign Token sales, products, commercial operations",
       "role": "commerce_hub",
       "status": "active"
     },
     {
-      "domain": "nextxus.tech",
+      "domain": "next-xus.net/throne-room/",
       "name": "Tech / Admin Throne",
       "purpose": "Technical operations, admin dashboard, Omega Throne cockpit",
       "role": "operations_hub",

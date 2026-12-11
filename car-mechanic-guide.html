@@ -145,7 +145,7 @@ function reply(q) {
   return 'I can help with general car maintenance and common issues. For safety-critical systems like brakes, steering, or airbags, consult a professional mechanic.';
 }
 // API
-let apiKey = localStorage.getItem('nextxus_api_key') || 'sk-d63e2612465a4866a69384c04b17ad3c';
+let apiKey = localStorage.getItem('nextxus_api_key') || '';
 let apiProvider = 'deepseek';
 const PROVIDERS = { deepseek: { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' } };
 const SYSTEM_PROMPT = `You are the Car Maintenance & Repair Guide, a free tool from the NextXus Federation. You specialize in routine car maintenance, common issues, and basic repair guidance. Prioritize safety and recommend a professional for critical systems. Be clear and concise. You are part of a free, sovereign system.`;

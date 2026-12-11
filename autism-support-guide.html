@@ -214,7 +214,7 @@ document.getElementById('sendChat').onclick = () => {
 chatInput.onkeypress = e => { if (e.key === 'Enter') document.getElementById('sendChat').click(); };
 
 // === Autism Support Chat with optional API ===
-let apiKey = localStorage.getItem('nextxus_api_key') || 'sk-d63e2612465a4866a69384c04b17ad3c';
+let apiKey = localStorage.getItem('nextxus_api_key') || '';
 let apiProvider = localStorage.getItem('nextxus_api_provider') || 'deepseek';
 const PROVIDERS = {
   deepseek: { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },

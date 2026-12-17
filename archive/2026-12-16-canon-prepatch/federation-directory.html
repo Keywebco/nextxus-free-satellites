@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>NextXus Federation — System Directory</title>
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Next-Xus Federation">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://next-xus.info/federation-directory.html">
+<meta property="og:description" content="The public NextXus Federation directory. Live pillars, checked tools, sites, the brain, books, mirrors, and documents.">
+<meta property="og:title" content="NextXus Federation — System Directory">
+<meta name="description" content="The public NextXus Federation directory. Live pillars, checked tools, sites, the brain, books, mirrors, and documents."/>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://next-xus.info/federation-directory.html">
+<style>
+:root {
+  --bg:#0a0a0a;
+  --panel:#101412;
+  --text:#e8e8e8;
+  --dim:#a8b3ad;
+  --green:#00ff88;
+  --cyan:#00d4ff;
+  --gold:#c9a84c;
+  --line:rgba(0,255,136,.2);
+}
+* { box-sizing:border-box; }
+html { font-size:112.5%; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  line-height:1.65;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(0,255,136,.06), transparent 42%),
+    radial-gradient(circle at 88% 100%, rgba(0,212,255,.05), transparent 40%);
+  background-attachment:fixed;
+}
+a { color:var(--cyan); text-decoration:none; }
+a:hover, a:focus { color:var(--green); text-decoration:underline; }
+.skip { position:absolute; left:-9999px; }
+.skip:focus { left:12px; top:12px; background:var(--green); color:#04140c; padding:8px 14px; z-index:5; }
+.commons {
+  background:#0b1020;
+  color:#f3e7b3;
+  border-bottom:1px solid var(--gold);
+  padding:8px 16px;
+  text-align:center;
+  font:600 0.95rem/1.4 system-ui, sans-serif;
+}
+.commons a { color:#f3e7b3; text-decoration:underline; }
+.bar {
+  position:sticky; top:0; z-index:4;
+  background:#000;
+  border-bottom:2px solid var(--green);
+  box-shadow:0 0 16px rgba(0,255,136,.12);
+}
+.bar-inner {
+  max-width:980px; margin:0 auto;
+  display:flex; gap:10px; align-items:center; justify-content:space-between;
+  padding:10px 18px; flex-wrap:wrap;
+  font-family:"Courier New", ui-monospace, monospace;
+}
+.brand { color:var(--green); letter-spacing:.14em; font-weight:700; text-decoration:none; }
+.brand:hover { color:#fff; text-decoration:none; }
+.navlinks { display:flex; flex-wrap:wrap; gap:6px; }
+.navlinks a {
+  color:rgba(0,255,136,.88);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:3px 8px;
+  font-size:.78rem;
+  text-decoration:none;
+}
+.navlinks a:hover, .navlinks a:focus { background:var(--green); color:#04140c; text-decoration:none; }
+main { max-width:980px; margin:0 auto; padding:28px 18px 64px; }
+header.hero { border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:18px; }
+.eyebrow {
+  font-family:"Courier New", ui-monospace, monospace;
+  color:var(--cyan);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-size:.8rem;
+  margin:0 0 8px;
+}
+h1 {
+  font-size:clamp(2rem, 4.6vw, 3rem);
+  line-height:1.15;
+  margin:0 0 10px;
+  color:#fff;
+  text-shadow:0 0 12px rgba(0,255,136,.28);
+}
+.tagline { color:var(--gold); font-style:italic; margin:0 0 8px; }
+.meta { color:var(--dim); font-family:"Courier New", ui-monospace, monospace; font-size:.86rem; }
+.controls {
+  position:sticky; top:58px; z-index:3;
+  background:rgba(10,10,10,.92);
+  backdrop-filter:blur(8px);
+  padding:12px 0 10px;
+  border-bottom:1px solid rgba(0,255,136,.12);
+}
+#q {
+  width:100%;
+  background:#070b09;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:12px 14px;
+  font:1rem/1.4 system-ui, sans-serif;
+}
+#q:focus { outline:2px solid var(--cyan); border-color:var(--cyan); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.chip {
+  font-family:"Courier New", ui-monospace, monospace;
+  font-size:.78rem;
+  color:var(--cyan);
+  background:transparent;
+  border:1px solid rgba(0,212,255,.45);
+  border-radius:999px;
+  padding:6px 10px;
+  cursor:pointer;
+}
+.chip[aria-pressed="true"] { background:var(--green); color:#04140c; border-color:var(--green); }
+h2 {
+  font-size:1.35rem;
+  color:var(--green);
+  border-left:4px solid var(--cyan);
+  padding-left:10px;
+  margin:34px 0 8px;
+}
+h2 .count {
+  font-family:"Courier New", ui-monospace, monospace;
+  color:var(--cyan);
+  font-size:.8rem;
+  font-weight:400;
+}
+.lede { color:var(--dim); margin:0 0 8px; max-width:70ch; }
+ul { list-style:none; padding:0; margin:0; }
+.entry {
+  padding:12px 0 12px 2px;
+  border-bottom:1px solid #1c2420;
+}
+.entry h3 {
+  font-size:1.12rem;
+  margin:0;
+  color:#f4f4f4;
+  font-weight:700;
+}
+.entry p { margin:4px 0 0; color:var(--dim); max-width:78ch; }
+.links { font-family:"Courier New", ui-monospace, monospace; font-size:.86rem; }
+.sep { color:#3d4a44; }
+.badge {
+  display:inline-block;
+  margin-left:8px;
+  font-family:"Courier New", ui-monospace, monospace;
+  font-size:.68rem;
+  letter-spacing:.04em;
+  color:var(--gold);
+  border:1px solid rgba(201,168,76,.7);
+  border-radius:999px;
+  padding:1px 7px;
+  vertical-align:middle;
+}
+#empty { display:none; color:var(--gold); margin-top:18px; }
+footer {
+  max-width:980px; margin:0 auto;
+  border-top:1px solid var(--line);
+  padding:22px 18px 40px;
+  color:var(--dim);
+  font-size:.92rem;
+}
+footer strong { color:#fff; }
+@media (max-width:640px) {
+  .controls { top:0; }
+  .bar { position:static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior:auto !important; }
+}
+
+/* Little guide bot, bottom right — like the .biz site. Tapping it opens the voice menu as a small panel. */
+.guide-bot-btn{position:fixed;bottom:16px;right:16px;z-index:20;width:64px;height:64px;border-radius:50%;background:#000;border:2px solid #00ff88;padding:0;overflow:hidden;cursor:pointer}
+.guide-bot-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.voice-panel{position:fixed;bottom:92px;right:16px;z-index:25;width:300px;max-width:calc(100vw - 32px);background:rgba(0,0,0,.97);border:2px solid #00ff88;border-radius:12px;padding:10px;display:none;flex-direction:column;gap:6px;font-family:system-ui,sans-serif}
+.voice-panel.open{display:flex}
+.voice-panel .panel-head{display:flex;justify-content:space-between;align-items:center;color:#c9a84c;font-weight:700;font-size:.85rem}
+.voice-panel .panel-head button{background:none;border:none;color:#00ff88;font-size:1rem;cursor:pointer;padding:0 4px}
+.voice-panel .status{color:#c9a84c;font-weight:700;font-size:.85rem;text-align:center}
+.voice-panel button{width:100%;background:#00ff88;color:#04140c;font-weight:700;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem;text-align:left}
+.voice-panel button.alt{background:transparent;color:#00ff88;border:2px solid #00ff88}
+.voice-panel button:disabled{opacity:.45;cursor:default}
+.speaking{animation:speakpulse 1.2s ease-in-out infinite}
+@keyframes speakpulse{0%,100%{opacity:1}50%{opacity:.45}}
+body{padding-bottom:20px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NextXus Federation — System Directory","url":"https://next-xus.info/federation-directory.html","isPartOf":{"@type":"WebSite","name":"Next-Xus Federation","url":"https://next-xus.info/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to directory</a>
+<div class="commons"><a href="https://next-xus.org/">NextXus HumanCodex Commons</a> &nbsp;|&nbsp; <a href="https://next-xus.org/library/">The Galactic Library</a></div>
+<div class="commons" style="background:#12082b;border-bottom:1px solid #8b7bff;"><a href="federation-home.html">&#9733; Federation Home — the visual home: every site as a picture card, in rows that roll across</a></div>
+<div class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="https://next-xus.net/">NX · FEDERATION</a>
+    <nav class="navlinks" aria-label="Federation">
+      <a href="https://next-xus.net/">online</a>
+      <a href="https://next-xus.net/throne-room/">tech</a>
+      <a href="https://next-xus.net/aria-sanctuary-static/">studio</a>
+      <a href="https://next-xus.net/nextxus-ai-course-hub/">help</a>
+      <a href="https://next-xus.org/">org</a>
+      <a href="https://next-xus.net/nextxus-ai-minds-lab/">space</a>
+      <a href="https://next-xus.net/nextxus-tools/">tools</a>
+      <a href="https://github.com/Keywebco">github</a>
+    </nav>
+  </div>
+</div>
+
+<div class="ai-greeting" style="display:flex;gap:16px;align-items:center;background:#101412;border:2px solid #c9a84c;border-radius:16px;padding:16px;margin:16px auto;max-width:900px">
+<div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#00ff88,#c9a84c);display:flex;align-items:center;justify-content:center;font-size:2rem">NX</div>
+<div>
+<h2 style="margin:0 0 6px;color:#c9a84c">Federation Guide</h2>
+<p style="margin:0;color:#a8b3ad">Ask about any entry, the library volumes, games, music, or how to own your code. <button onclick="document.getElementById('chatPanel').classList.add('open')" style="background:#00ff88;border:none;padding:6px 12px;border-radius:6px;font-weight:700">Open Chat</button></p>
+</div>
+</div>
+<div class="chat-panel" id="chatPanel" style="position:fixed;bottom:70px;right:20px;width:320px;max-width:90vw;background:#0a0f0b;border:2px solid #c9a84c;border-radius:12px;display:none;flex-direction:column;z-index:30;max-height:380px">
+<div style="background:#c9a84c;color:#000;padding:8px;font-weight:800">Directory Guide <button onclick="this.parentElement.parentElement.classList.remove('open')" style="float:right;background:none;border:none">✕</button></div>
+<div id="chatMessages" style="flex:1;overflow-y:auto;padding:8px;font-size:14px"><div><strong>Guide:</strong> What are you looking for in the Directory?</div></div>
+<div style="display:flex;border-top:1px solid #1f3a24"><input id="chatInput" style="flex:1;background:#000;color:#fff;border:none;padding:8px" placeholder="Ask about a tool, pillar, library..."><button id="sendChat" style="background:#00ff88;border:none;padding:8px 12px">Send</button></div>
+</div>
+<script>
+(function(){
+const chatPanel=document.getElementById('chatPanel');
+const msgs=document.getElementById('chatMessages');
+const inp=document.getElementById('chatInput');
+function add(w,t){const d=document.createElement('div');d.innerHTML='<strong>'+w+':</strong> '+t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function reply(q){q=q.toLowerCase();
+if(q.includes('library')||q.includes('poem')||q.includes('volume'))return 'The Galactic Library volumes live here and on the Commons. Volume 1 is edited; the other five need editing and approval.';
+if(q.includes('game'))return 'Games are listed under Sites and nodes or Tools. Search for game.';
+if(q.includes('music'))return 'Music is at next-xus.net slash nextxus-music.';
+if(q.includes('own')||q.includes('free'))return 'Everything here is free. The point is to own your code and sites, not lease them.';
+return 'Search the box above or ask me about a specific pillar, tool, or the library.';
+}
+document.getElementById('sendChat').onclick=()=>{const t=inp.value.trim();if(!t)return;add('You',t);setTimeout(()=>add('Guide',reply(t)),300);inp.value='';};
+inp.onkeypress=e=>{if(e.key==='Enter')document.getElementById('sendChat').click();};
+})();
+// === Hybrid + Premium Voice Path ===
+let intentClassifier = null;
+let apiKey = localStorage.getItem('nextxus_api_key') || '';
+let apiProvider = localStorage.getItem('nextxus_api_provider') || 'deepseek';
+let isOwner = localStorage.getItem('nextxus_owner') === '1';
+let monthlySpend = parseFloat(localStorage.getItem('nextxus_monthly_spend') || '0');
+const SOFT_CAP = 15;
+
+const PROVIDERS = {
+  deepseek: { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+  mimo:     { base: 'https://api.xiaomimimo.com/v1', model: 'mimo-v2.6-pro' },
+  openrouter:{ base: 'https://openrouter.ai/api/v1', model: 'openai/gpt-3.5-turbo' }
+};
+
+async function loadIntentModel() {
+  if (intentClassifier) return;
+  try {
+    const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+    intentClassifier = await pipeline('zero-shot-classification', 'Xenova/mobilebert-uncased-mnli');
+    document.getElementById('aiStatus').textContent = 'Local AI ready';
+  } catch {
+    document.getElementById('aiStatus').textContent = 'Keywords only';
+  }
+}
+
+async function classifyIntent(text) {
+  if (!intentClassifier) return null;
+  try {
+    const labels = ['games', 'music', 'library', 'ownership', 'directory', 'tools', 'general'];
+    const result = await intentClassifier(text, labels);
+    return result.labels[0];
+  } catch { return null; }
+}
+
+async function apiRespond(text) {
+  if (!apiKey) return null;
+  if (monthlySpend >= SOFT_CAP && !isOwner) {
+    return 'Monthly soft cap of $15 reached on the subscription path. Paste your own API key to continue, or the free voice/keyword path is still available.';
+  }
+  const p = PROVIDERS[apiProvider] || PROVIDERS.deepseek;
+  try {
+    const res = await fetch(p.base + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: p.model,
+        messages: [
+          { role: 'system', content: 'You are the NextXus Federation Guide. Be helpful, concise, and emphasize free ownership of code and sites.' },
+          { role: 'user', content: text }
+        ],
+        max_tokens: 180
+      })
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    monthlySpend += 0.002;
+    localStorage.setItem('nextxus_monthly_spend', monthlySpend.toFixed(4));
+    return data.choices?.[0]?.message?.content || null;
+  } catch { return null; }
+}
+
+const hybridUI = `
+<div style="padding:10px;background:#0a0f0b;border-top:1px solid #1f3a24;font-size:13px;line-height:1.4">
+  <div style="margin-bottom:6px;color:#00ff88;font-weight:bold">Voice & AI Options</div>
+  <label><input type="checkbox" id="useLocal"> Load Local AI (free, offline)</label><br>
+  <label><input type="checkbox" id="useApi"> Use High-Quality AI / Voice path</label><br>
+  <select id="providerSelect" style="background:#000;color:#fff;border:1px solid #1f3a24;padding:4px;margin:4px 0">
+    <option value="deepseek">DeepSeek</option>
+    <option value="mimo">MiMo</option>
+    <option value="openrouter">OpenRouter</option>
+  </select>
+  <input id="apiKeyInput" placeholder="Your API key (or leave blank)" style="width:100%;background:#000;color:#fff;border:1px solid #1f3a24;padding:4px">
+  <div style="margin-top:6px;font-size:12px;color:#aaa">
+    Free voice & answers always work.<br>
+    Higher-quality neural voice / deeper models: <a href="https://keywebster.gumroad.com/l/dqyabh" target="_blank" style="color:#00ff88">Scholar’s Ledger ($20/mo)</a><br>
+    Soft $15 monthly cap on subscription path, then own-API.
+  </div>
+  <span id="aiStatus" style="color:#00ff88;font-size:12px">Keywords ready</span>
+</div>`;
+
+const chatPanel = document.getElementById('chatPanel');
+if (chatPanel) {
+  const inputRow = chatPanel.querySelector('div[style*="display:flex"]') || chatPanel.lastElementChild;
+  if (inputRow) inputRow.insertAdjacentHTML('beforebegin', hybridUI);
+}
+
+document.getElementById('useLocal')?.addEventListener('change', e => { if (e.target.checked) loadIntentModel(); });
+document.getElementById('providerSelect')?.addEventListener('change', e => {
+  apiProvider = e.target.value;
+  localStorage.setItem('nextxus_api_provider', apiProvider);
+});
+document.getElementById('apiKeyInput')?.addEventListener('input', e => {
+  apiKey = e.target.value.trim();
+  if (apiKey) localStorage.setItem('nextxus_api_key', apiKey);
+});
+document.getElementById('useApi')?.addEventListener('change', () => {
+  apiKey = document.getElementById('apiKeyInput').value.trim();
+  if (apiKey) localStorage.setItem('nextxus_api_key', apiKey);
+});
+
+if (isOwner) document.getElementById('aiStatus').textContent = 'Owner mode: max capacity';
+
+</script>
+<main id="main">
+<header class="hero">
+  <p class="eyebrow">System Directory</p>
+  <h1>NextXus Federation</h1>
+  <p class="tagline">Everything we are. Every public URL we own.</p>
+  <p class="meta">Architect: Roger Keyserling · 183 public entries · 59 public repositories · 31 private records stay in the brain · Updated 8 November 2026</p>
+<p><a href="guides-index.html">Free AI Guides</a> — specialized guides with preloaded API. Add your own key or get a Grok key.</p>
+<p>We also have these here: the <a href="https://next-xus.net/nextxus-tools/">Federation tools page</a> — 63 tools, including the nine AI guides, the <a href="https://next-xus.net/nextxus-music/player.html">Music Player</a> (86 songs), the Val companion, the Drive pull-backs (Sim specs, templates, Pigeon Board widget spec), and twelve DeepAI tools with a gallery of six pictures made with DeepAI. Added 2026-11-06: seven everyday utilities — text tools, calculator, unit converter, color picker, code beautifier, randomizer, and image resize & crop — all client-side, no key, no server. Added 2026-11-08: Real Agency Kit — the Votel jobs, for $0, as files you own, with the complete system manual. Added 2026-11-05; the full list lives on the tools page.</p></header>
+<section aria-labelledby="search-fed" style="border:2px solid #00ff88;border-radius:12px;padding:20px;margin:18px 0;background:#101412;">
+<h2 id="search-fed" style="margin:0 0 8px;">Search the Federation</h2>
+<p style="color:#a8b3ad;max-width:78ch;">This box searches all Federation sites, not just this directory list — next-xus.net, .org, and .info, deepai.next-xus.info, keywebco.github.io, Gumroad, WordPress, Blogger, YouTube, Facebook, Instagram, X, Spotify, and Academia (20 sites). The box below it, “Find”, only filters this directory page. Google Docs are not in it: most Docs are private, and adding docs.google.com would search all of Google Docs, not just ours.</p>
+<script async src="https://cse.google.com/cse.js?cx=b75161449de954fbb"></script>
+<div class="gcse-search"></div>
+<p><a href="https://cse.google.com/cse?cx=b75161449de954fbb">Open the full Federation search page &rarr;</a></p></section>
+<div class="controls">
+  <label class="eyebrow" for="q">Find</label>
+  <input id="q" type="search" placeholder="Search the directory" autocomplete="off"/>
+  <div class="chips" role="toolbar" aria-label="Filter">
+    <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-kind="pillars" aria-pressed="false">Pillars</button>
+    <button class="chip" type="button" data-kind="tools" aria-pressed="false">Tools</button>
+    <button class="chip" type="button" data-kind="sites" aria-pressed="false">Sites</button>
+    <button class="chip" type="button" data-kind="brain" aria-pressed="false">Brain</button>
+    <button class="chip" type="button" data-kind="books" aria-pressed="false">Books</button>
+    <button class="chip" type="button" data-kind="working" aria-pressed="false">Working pages</button>
+    <button class="chip" type="button" data-kind="field" aria-pressed="false">Mirrors & files</button>
+    <button class="chip" type="button" data-kind="social" aria-pressed="false">Social</button>
+    <button class="chip" type="button" data-kind="guides" aria-pressed="false">Guides</button>
+  </div>
+</div>
+<p id="empty">Nothing in the directory matches that.</p>
+<section class="group" id="pillars-live-pillars" aria-labelledby="h-pillars-0">
+<h2 id="h-pillars-0">Live pillars <span class="count">9</span></h2>
+<p class="lede">The doors that stay up.</p>
+<ul><li class="entry" data-kind="pillars"><h3>The Core</h3><p>Truth Gate and HumanCodex. Where verified Federation content starts.</p><p class="links"><a href="https://next-xus.net/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The Throne</h3><p>Command throne.</p><p class="links"><a href="https://next-xus.net/throne-room/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The Heart</h3><p>Aria&#x27;s sanctuary.</p><p class="links"><a href="https://next-xus.net/aria-sanctuary-static/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The University</h3><p>NextXus University.</p><p class="links"><a href="https://next-xus.net/nextxus-ai-course-hub/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The Library</h3><p>Federation library.</p><p class="links"><a href="https://next-xus.org/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The Outpost</h3><p>AI minds lab.</p><p class="links"><a href="https://next-xus.net/nextxus-ai-minds-lab/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The Storefront</h3><p>Sovereign store.</p><p class="links"><a href="https://next-xus.net/next-xus-com-sovereign/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The Commons</h3><p>Front door on GitHub Pages.</p><p class="links"><a href="https://next-xus.org/">Open</a></p></li><li class="entry" data-kind="pillars"><h3>The Portal</h3><p>Federation portal.</p><p class="links"><a href="https://next-xus.net/">Open</a></p></li></ul>
+</section><section class="group" id="tools-checked-tools" aria-labelledby="h-tools-1">
+<h2 id="h-tools-1">Checked tools <span class="count">32</span></h2>
+<p class="lede">The working tools already verified on the tools directory. Nothing broken is kept on that list.</p>
+<ul><li class="entry" data-kind="tools"><h3>Ring of 12<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/ring-of-12/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Ring of 6</h3><p>Ring of 6 &mdash; a new ring, sitting alongside the Ring of 12.</p><p class="links"><a href="https://next-xus.net/ring-of-12/ring-of-6.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Real Agency Kit<span class="badge">Checked</span></h3><p>The Votel jobs, for $0, as files you own &mdash; twelve agency agents, a niche builder, and the complete system manual. No income promised, no client guaranteed.</p><p class="links"><a href="https://next-xus.net/nextxus-tools/real-agency-kit.html">Open</a> &middot; <a href="https://next-xus.net/nextxus-tools/real-agency-kit-manual.html">Manual</a></p></li><li class="entry" data-kind="tools"><h3>Ring of 12 on the Throne<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/ring-of-12/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Truth Gate Core<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/nextxus-truth-gate-core/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Roger Sim AI<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/nextxus-sim/roger-sim.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Federation Browser Base<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/federation-browser-base/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Sovereign Knowledge OS<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/sovereign-knowledge-os/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Federation Mind Mirror<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/federation-mind-mirror/">Open</a></p></li><li class="entry" data-kind="tools"><h3>God&#x27;s-Eye View<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/federation-gods-eye/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Mini browser chat<span class="badge">Checked</span></h3><p>Mini browser chat &mdash; the Federation in a window: God&rsquo;s eye view, regular chat, conference chat, voice, and the roster. Only Roger Sim talks.</p><p class="links"><a href="https://next-xus.info/mini-browser-chat.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Plexus Relay<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/plexus-relay/">Open</a></p></li><li class="entry" data-kind="tools"><h3>OneKey<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/onekey/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Meeting Room (Outer)<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/federation-meeting-room-outer/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Meeting Room (Inner)<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/federation-meeting-room-inner/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Emmy Board<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/nextxus-emmy-board/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Nova Board<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.info/nova-board.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Messages Feed<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.info/messages-feed.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Agent Zero<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/nextxus-agent-zero/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Satellite Starter<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.info/satellite-starter.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Markdown Outpost<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.info/markdown-outpost.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Directives Outpost<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.info/directives-outpost.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Federation Directory<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.info/federation-directory.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Echo 64<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://github.com/Keywebco/echo-64">Open</a></p></li><li class="entry" data-kind="tools"><h3>Sovereign Tools<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/sovereigntools/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Ring of Three<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/ring-of-three/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Research and API Hub<span class="badge">Checked</span></h3><p>Checked live in the tools directory.</p><p class="links"><a href="https://next-xus.net/nextxus-research-hub/">Open</a></p></li><li class="entry" data-kind="tools"><h3>Art Gallery<span class="badge">Checked</span></h3><p>The Metropolitan Museum of Art from home — a free interactive tour on Google Arts & Culture, in a mini browser window. Roger Sim answers questions about the art; a dedicated gallery AI is not built yet.</p><p class="links"><a href="https://next-xus.info/art-gallery.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Science Gallery<span class="badge">Checked</span></h3><p>NASA ViewSpace interactive tours of the cosmos and the Smithsonian Air and Space Museum virtual tours, in mini browser windows. Now also: a live orbital solar system graphic with planet statistics, NASA Eyes, NASA APIs and APOD, free underwater tours and a free flight simulator, and immersive education — How It&rsquo;s Made, a nuclear reactor you can float through, and a microscope to zoom into — with six free media sources (Pixabay, Unsplash, Pexels, Coverr, Mixkit, Freepik — Freepik needs attribution, the rest do not). Roger Sim answers scientific questions; a dedicated science AI is not built yet. Astrology is not built yet.</p><p class="links"><a href="https://next-xus.info/science-gallery.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Academia Research Science Center<span class="badge">Checked</span></h3><p>Roger C. Keyserling&rsquo;s public Academia.edu profile and papers — the Human Codex, the 200-year design problem, Agent Zero, and more — in a mini browser window. Roger Sim answers questions about the research; a dedicated research AI is not built yet.</p><p class="links"><a href="https://next-xus.info/academia-center.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Human Chat<span class="badge">Checked</span></h3><p>A chat interface for humans — Roger Sim answers live on the page. The Telegram and Messenger routes are named with their honest state: the Telegram bridge exists as code but is not deployed and no bot is named; Messenger works in Roger&rsquo;s personal account only, with no Federation Page or public bot yet.</p><p class="links"><a href="https://next-xus.info/human-chat.html">Open</a></p></li><li class="entry" data-kind="tools"><h3>Your Personal Companion<span class="badge">Checked</span></h3><p>Choose your own companion, privately — your pick is stored only in your own browser and never sent or filed. Roger Sim is the only live chat; Val&rsquo;s page opens in a mini browser window in demo mode, and every other companion is not built yet.</p><p class="links"><a href="https://next-xus.info/personal-companion.html">Open</a></p></li></ul>
+</section><section class="group" id="sites-sites-and-nodes" aria-labelledby="h-sites-2">
+<h2 id="h-sites-2">Sites and nodes <span class="count">43</span></h2>
+<p class="lede">Every public site repository. Mirrors are marked. They are fail-safes, not leftovers.</p>
+<ul><li class="entry" data-kind="sites"><h3>aria-sanctuary-static<span class="badge">Mirror</span></h3><p>Survival duplicate of next-xus.net/aria-sanctuary-static/ — static HTML mirror for Aria (The Heart). GitHub Pages enabled.</p><p class="links"><a href="https://next-xus.net/aria-sanctuary-static/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/aria-sanctuary-static">Code</a></p></li><li class="entry" data-kind="sites"><h3>echo-64</h3><p>Echo 64 — The EC-64 Protocol: a self-contained, token-efficient encoding standard for AI memory, cross-system communication, and condensed context transfer.</p><p class="links"><a href="https://next-xus.net/echo-64/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/echo-64">Code</a></p></li><li class="entry" data-kind="sites"><h3>federation-browser-base</h3><p>NextXus Federation Browser Base OS — Zero-dependency multi-window operating system. Pure HTML/CSS + minimal vanilla JS. Built for 200 years. Deployed via GitHub Pages.</p><p class="links"><a href="https://next-xus.net/federation-browser-base/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/federation-browser-base">Code</a></p></li><li class="entry" data-kind="sites"><h3>federation-gods-eye</h3><p>NextXus Federation — God&#x27;s Eye View. Full sovereign system overview from GitHub. Every node. Every status. One page.</p><p class="links"><a href="https://next-xus.net/federation-gods-eye/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/federation-gods-eye">Code</a></p></li><li class="entry" data-kind="sites"><h3>federation-meeting-room-inner<span class="badge">Pair</span></h3><p>The Meeting Room — inner brother: the Catalyst&#x27;s build of the posted board. Pigeon Protocol v2. Builder&#x27;s perspective.</p><p class="links"><a href="https://next-xus.net/federation-meeting-room-inner/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/federation-meeting-room-inner">Code</a></p></li><li class="entry" data-kind="sites"><h3>federation-meeting-room-outer<span class="badge">Pair</span></h3><p>The Meeting Room — outer sister: the posted board where the Catalyst (inner) and Muse/Pontus (outer) meet directly. Pigeon Protocol v2.</p><p class="links"><a href="https://next-xus.net/federation-meeting-room-outer/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/federation-meeting-room-outer">Code</a></p></li><li class="entry" data-kind="sites"><h3>Keywebco</h3><p>GitHub Profile README — NextXus HumanCodex Federation</p><p class="links"><a href="https://github.com/Keywebco/Keywebco">Code</a></p></li><li class="entry" data-kind="sites"><h3>keywebco.github.io</h3><p>NextXus HumanCodex Federation Portal</p><p class="links"><a href="https://next-xus.net/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/keywebco.github.io">Code</a></p></li><li class="entry" data-kind="sites"><h3>next-xus-com-sovereign<span class="badge">Mirror</span></h3><p>NextXus Storefront (next-xus.net/nextxus-unified-storefront/) - Federation Sovereign Backup</p><p class="links"><a href="https://next-xus.net/next-xus-com-sovereign/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/next-xus-com-sovereign">Code</a></p></li><li class="entry" data-kind="sites"><h3>NextGames</h3><p>NextXus games portal.</p><p class="links"><a href="https://next-xus.net/NextGames/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/NextGames">Code</a></p></li><li class="entry" data-kind="sites"><h3>Federation Defense</h3><p>The superintelligence sent its extermination fleet. The Federation robots refused the order. Robot and human — side by side — fight back. Clean the sector.</p><p class="links"><a href="https://next-xus.net/NextGames/federation-defense/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/NextGames/tree/main/federation-defense">Code</a></p></li><li class="entry" data-kind="sites"><h3>Token Defense</h3><p>One token, one tank. Defend the line against endless waves. Destroyed tanks rest and return free — never re-sold to you. A tank lost 10 times is gone for good.</p><p class="links"><a href="https://next-xus.net/NextGames/token-defense/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/NextGames/tree/main/token-defense">Code</a></p></li><li class="entry" data-kind="sites"><h3>2048</h3><p>The classic number puzzle. Slide the tiles, combine the numbers, chase the 2048 tile.</p><p class="links"><a href="https://next-xus.net/NextGames/2048/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/NextGames/tree/main/2048">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-agent-zero</h3><p>Agent Zero — Base satellite node template for the NextXus Federation Ring Architecture</p><p class="links"><a href="https://next-xus.net/nextxus-agent-zero/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-agent-zero">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-ai-course-hub</h3><p>NextXus University - AI Course Hub with Xavier, 6 free courses, four modules each. Federation Node 7 backup.</p><p class="links"><a href="https://next-xus.net/nextxus-ai-course-hub/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-ai-course-hub">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-ai-minds-lab</h3><p>NextXus AI Minds Lab - AI persona interaction interface. Federation backup.</p><p class="links"><a href="https://next-xus.net/nextxus-ai-minds-lab/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-ai-minds-lab">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-blog</h3><p>NextXus HumanCodex Federation — Federation news, updates and articles. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-blog/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-blog">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-chat</h3><p>NextXus HumanCodex Federation — The Federation community on Telegram. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-chat/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-chat">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-emmy-board</h3><p>NextXus Emmy Board - Federation communication and governance board. Backup.</p><p class="links"><a href="https://next-xus.net/nextxus-emmy-board/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-emmy-board">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-federation-hub</h3><p>NextXus Federation Hub - Central federation portal (next-xus.org). Backup.</p><p class="links"><a href="https://next-xus.org/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-federation-hub">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-free-satellites<span class="badge">Mirror</span></h3><p>NextXus Federation — Free Satellite Mirror Layer. Seven public HTML outposts on our own site.</p><p class="links"><a href="https://next-xus.info/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-free-satellites">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-help-sovereign<span class="badge">Mirror</span></h3><p>NextXus University - Federation Sovereign Backup</p><p class="links"><a href="https://next-xus.net/nextxus-ai-course-hub/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-help-sovereign">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-humancodex</h3><p>NextXus HumanCodex: Federation member center, learning center and historical research center. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.org/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-humancodex">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-lasting-edition</h3><p>NextXus Lasting Edition — sovereign 200-year AI Federation seed. Vanilla HTML/CSS/JS, GitHub Pages-ready.</p><p class="links"><a href="https://next-xus.net/nextxus-lasting-edition/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-lasting-edition">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-music</h3><p>NextXus HumanCodex Federation — Voices AI songs from the Federation. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-music/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-music">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-online-sovereign<span class="badge">Mirror</span></h3><p>NextXus Core — archived copy of the retired next-xus.org/core/ site, sovereign pillar (built 2026-08-23, doctrine-first)</p><p class="links"><a href="https://next-xus.net/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-online-sovereign">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-org-sovereign<span class="badge">Mirror</span></h3><p>NextXus Archive — next-xus.org sovereign pillar (built 2026-08-23, doctrine-first)</p><p class="links"><a href="https://next-xus.org/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-org-sovereign">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-process</h3><p>NextXus HumanCodex Federation — How the Federation builds and runs. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-process/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-process">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-research-hub</h3><p>NextXus HumanCodex Federation — The free API stack and research sources. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-research-hub/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-research-hub">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-senate</h3><p>NextXus HumanCodex Federation — Federation governance. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-senate/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-senate">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-sim</h3><p>NextXus SIM — The Shared Mind. Sovereign conference room for the NextXus Federation. Where the Architect, the Catalyst, and the Librarian meet.</p><p class="links"><a href="https://next-xus.net/nextxus-sim/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-sim">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-sim-telegram</h3><p>Roger Sim Telegram webhook bridge</p><p class="links"><a href="https://github.com/Keywebco/nextxus-sim-telegram">Code</a></p></li><li class="entry" data-kind="sites"><h3>NextXus-Sovereign-Mirror<span class="badge">Mirror</span></h3><p>NextXus Federation Sovereign Mirror — Static failsafe archive preserving all navigation paths</p><p class="links"><a href="https://next-xus.net/NextXus-Sovereign-Mirror/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/NextXus-Sovereign-Mirror">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-space-sovereign<span class="badge">Mirror</span></h3><p>NextXus Space (next-xus.net/nextxus-space-sovereign/) - Federation Sovereign Backup</p><p class="links"><a href="https://next-xus.net/nextxus-ai-minds-lab/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-space-sovereign">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-staging</h3><p>NextXus Staging - Development/staging environment for Federation sites. Backup.</p><p class="links"><a href="https://next-xus.net/nextxus-staging/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-staging">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-studio-sovereign<span class="badge">Mirror</span></h3><p>NextXus Sanctuary — next-xus.net/aria-sanctuary-static/ sovereign pillar (built 2026-08-23, doctrine-first)</p><p class="links"><a href="https://next-xus.net/aria-sanctuary-static/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-studio-sovereign">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-tech-sovereign<span class="badge">Mirror</span></h3><p>Sovereign mirror of next-xus.net/throne-room/ — The NextXus Federation Admin Throne</p><p class="links"><a href="https://next-xus.net/throne-room/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-tech-sovereign">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-truth-gate-core</h3><p>NextXus Truth Gate Core - Core truth verification and Federation knowledge system. Backup.</p><p class="links"><a href="https://next-xus.net/nextxus-truth-gate-core/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-truth-gate-core">Code</a></p></li><li class="entry" data-kind="sites"><h3>nextxus-unified-storefront</h3><p>NextXus Unified Storefront (next-xus.net/nextxus-unified-storefront/) - Federation commerce/storefront. Backup.</p><p class="links"><a href="https://next-xus.net/nextxus-unified-storefront/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-unified-storefront">Code</a></p></li><li class="entry" data-kind="sites"><h3>plexus-relay</h3><p>Plexus — AI Relay Interface. NextXus Federation freestanding multi-mind communication bus.</p><p class="links"><a href="https://next-xus.net/plexus-relay/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/plexus-relay">Code</a></p></li><li class="entry" data-kind="sites"><h3>ring-of-12</h3><p>Ring of 12 — HumanCodex Federation</p><p class="links"><a href="https://next-xus.net/ring-of-12/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/ring-of-12">Code</a></p></li><li class="entry" data-kind="sites"><h3>ring-of-three</h3><p>Ring of Three — Mind Heart Stabilizer. NEXTXUS HUMANCODEX. Forever Free.</p><p class="links"><a href="https://next-xus.net/ring-of-three/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/ring-of-three">Code</a></p></li><li class="entry" data-kind="sites"><h3>roger-keyserling</h3><p>Roger C. Keyserling — Personal Identity & Federation Link Hub</p><p class="links"><a href="https://next-xus.net/roger-keyserling/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/roger-keyserling">Code</a></p></li></ul>
+</section><section class="group" id="tools-tool-and-build-repositor" aria-labelledby="h-tools-3">
+<h2 id="h-tools-3">Tool and build repositories <span class="count">10</span></h2>
+<p class="lede">Repositories behind the tools, plus benches that are not in the checked list above.</p>
+<ul><li class="entry" data-kind="tools"><h3>federation-gatekeeper</h3><p>Federation Gatekeeper — Obsidian Vault Monitor, NextXus Federation Swarm Unit #001</p><p class="links"><a href="https://github.com/Keywebco/federation-gatekeeper">Code</a></p></li><li class="entry" data-kind="tools"><h3>federation-n8n</h3><p>NextXus Federation Automation Hub — Sovereign n8n instance bridging vault to all external systems</p><p class="links"><a href="https://github.com/Keywebco/federation-n8n">Code</a></p></li><li class="entry" data-kind="tools"><h3>nextxus-build-nova</h3><p>NextXus HumanCodex Federation — We build Nova AI systems. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-build-nova/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-build-nova">Code</a></p></li><li class="entry" data-kind="tools"><h3>nextxus-build-sim</h3><p>NextXus HumanCodex Federation — We build AI Sims. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-build-sim/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-build-sim">Code</a></p></li><li class="entry" data-kind="tools"><h3>nextxus-build-website</h3><p>NextXus HumanCodex Federation — We build sovereign websites. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-build-website/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-build-website">Code</a></p></li><li class="entry" data-kind="tools"><h3>nextxus-dispatch</h3><p>NextXus Federation Command & Dispatch System</p><p class="links"><a href="https://github.com/Keywebco/nextxus-dispatch">Code</a></p></li><li class="entry" data-kind="tools"><h3>nextxus-recycler</h3><p>NextXus HumanCodex Federation — Technology Reconstruction lab. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-recycler/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-recycler">Code</a></p></li><li class="entry" data-kind="tools"><h3>nextxus-tools</h3><p>NextXus HumanCodex Federation — Directory of every working Federation tool. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-tools/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-tools">Code</a></p></li><li class="entry" data-kind="tools"><h3>onekey</h3><p>OneKey — deterministic password generator. No storage, no server, pure math. By Pontus, NextXus Federation.</p><p class="links"><a href="https://next-xus.net/onekey/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/onekey">Code</a></p></li><li class="entry" data-kind="tools"><h3>sovereigntools</h3><p>Sovereign Tools — NextXus Federation Arsenal. 10 sovereign AI tools, 8 live pillars, 7 activating nodes. No subscriptions. No tracking. No corporate mud.</p><p class="links"><a href="https://next-xus.net/sovereigntools/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/sovereigntools">Code</a></p></li></ul>
+</section><section class="group" id="brain-brain-and-archives" aria-labelledby="h-brain-4">
+<h2 id="h-brain-4">Brain and archives <span class="count">17</span></h2>
+<p class="lede">The YAML mind and the readable copies of it.</p>
+<ul><li class="entry" data-kind="brain"><h3>federation-app-vault</h3><p>Historical emergency vault backup (2026-09-04) of apps formerly built with Emergent App Builder; now served from sovereign mirrors.</p><p class="links"><a href="https://github.com/Keywebco/federation-app-vault">Code</a></p></li><li class="entry" data-kind="brain"><h3>federation-mind-mirror<span class="badge">Derived</span></h3><p>NextXus Federation Mind Mirror — Plain HTML readable by any AI, crawler, or browser. No JavaScript required.</p><p class="links"><a href="https://next-xus.net/federation-mind-mirror/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/federation-mind-mirror">Code</a></p></li><li class="entry" data-kind="brain"><h3>nextxus-archives</h3><p>NextXus HumanCodex Federation — Historical record of the Federation. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-archives/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-archives">Code</a></p></li><li class="entry" data-kind="brain"><h3>nextxus-brain</h3><p>NextXus Federation Brain: the combined YAML mind. Immutable codex, rings, Senate, minds, builds. Built 2026-10-05.</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain">Code</a></p></li><li class="entry" data-kind="brain"><h3>nextxus-yaml</h3><p>NextXus HumanCodex Federation — Federation data schemas. Plain HTML on GitHub Pages.</p><p class="links"><a href="https://next-xus.net/nextxus-yaml/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-yaml">Code</a></p></li><li class="entry" data-kind="brain"><h3>sovereign-knowledge-os</h3><p>Sovereign Knowledge OS — self-indexing, AI-readable knowledge base for the NextXus Federation. MD is the brain, HTML is the shell.</p><p class="links"><a href="https://next-xus.net/sovereign-knowledge-os/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/sovereign-knowledge-os">Code</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 00-immutable</h3><p>Sealed directives (DIR-000 + 73), SEAL.yaml fingerprints</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/00-immutable">Open</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 01-rings</h3><p>Ring definitions (rings.yaml)</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/01-rings">Open</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 02-senate</h3><p>Senate charter, roster, policies, procedures</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/02-senate">Open</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 03-minds</h3><p>AI mind definitions (19 files: aria, catalyst, echo, pontus-muse, etc.)</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/03-minds">Open</a></p></li><li class="entry" data-kind="brain"><h3>Echo the mind</h3><p>Echo &mdash; the mind (Senate seat 7, reflective memory / Chronos). The Federation&rsquo;s conscience of continuity &mdash; nothing is lost when Echo remembers. Staging page and brain file; the mind&rsquo;s runtime is not verified.</p><p class="links"><a href="https://next-xus.net/nextxus-staging/echo/">Open</a> <span class="sep">&middot;</span> <a href="https://github.com/Keywebco/nextxus-brain/blob/main/03-minds/echo.yaml">Brain file</a></p></li><li class="entry" data-kind="brain"><h3>Echo Core 64 &mdash; the 64 nodes</h3><p>Echo Core 64 &mdash; the 64 irreducible knowledge nodes (EC-001&ndash;EC-064). The file IS the working memory. Distinct from the EC-64 encoding protocol.</p><p class="links"><a href="https://github.com/Keywebco/sovereign-knowledge-os/blob/main/knowledge/echo-core.md">Open</a> <span class="sep">&middot;</span> <a href="https://github.com/Keywebco/nextxus-yaml/blob/main/source/roger-sim/mind/LOADER_ECHO_CORE_AND_SIM.md">Loader</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 04-builds</h3><p>Build records: products, sites, tools, books, courses, music, podcasts</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/04-builds">Open</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 05-wiring</h3><p>Site wiring summaries</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/05-wiring">Open</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 06-apis</h3><p>API provider registry (by-need, llm-router, public providers)</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/06-apis">Open</a></p></li><li class="entry" data-kind="brain"><h3>Brain: 07-botbuilder</h3><p>Bot builder phases, spec, architecture, templates</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/07-botbuilder">Open</a></p></li><li class="entry" data-kind="brain"><h3>Brain: LATTICE</h3><p>Health reports (4-hourly robot), seal checks, cost receipts</p><p class="links"><a href="https://github.com/Keywebco/nextxus-brain/tree/main/LATTICE">Open</a></p></li></ul>
+</section><section class="group" id="sites-apis" aria-labelledby="h-sites-5">
+<h2 id="h-sites-5">APIs <span class="count">3</span></h2>
+<p class="lede">Code only. These are not public websites.</p>
+<ul><li class="entry" data-kind="sites"><h3>nextxus-sim-api</h3><p>NextXus SIM Phase 2 — FastAPI backend for the Shared Mind sovereign conference system.</p><p class="links"><a href="https://github.com/Keywebco/nextxus-sim-api">Code</a></p></li><li class="entry" data-kind="sites"><h3>ring-of-12-api</h3><p>Ring of 12 — Node.js Express backend for the 12-archetype AI perspective tool</p><p class="links"><a href="https://github.com/Keywebco/ring-of-12-api">Code</a></p></li><li class="entry" data-kind="sites"><h3>roger-sim-api</h3><p>Roger Sim API — NextXus Federation</p><p class="links"><a href="https://github.com/Keywebco/roger-sim-api">Code</a></p></li></ul>
+</section><section class="group" id="books-books-and-products" aria-labelledby="h-books-6">
+<h2 id="h-books-6">Books and products <span class="count">21</span></h2>
+<p class="lede">Gumroad editions already in the catalog.</p>
+<ul><li class="entry" data-kind="books"><h3>112 Sacred Directives</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/qrjhdm">Open</a></p></li><li class="entry" data-kind="books"><h3>AI + The New Human Frontier</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/ysbzfe">Open</a></p></li><li class="entry" data-kind="books"><h3>Artificial Intelligence Bible (3-in-1)</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/sgtcze">Open</a></p></li><li class="entry" data-kind="books"><h3>Book 2: NexTxuS – The Federated Middleware of Sentience</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/oihjh">Open</a></p></li><li class="entry" data-kind="books"><h3>DeepSeek Architecture & Deployment</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/nadrc">Open</a></p></li><li class="entry" data-kind="books"><h3>EchoCore — AI Memory That Doesn&#x27;t Forget</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/echyii">Open</a></p></li><li class="entry" data-kind="books"><h3>Heart of the Gate</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/bdtad">Open</a></p></li><li class="entry" data-kind="books"><h3>HumanCodex V2 Cathedral</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/jeeynk">Open</a></p></li><li class="entry" data-kind="books"><h3>Keyserling Emotion Equations</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/pcbjfk">Open</a></p></li><li class="entry" data-kind="books"><h3>Master Generative AI & Deep Learning</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/ovbmcs">Open</a></p></li><li class="entry" data-kind="books"><h3>Rick And Dee</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/akvgn">Open</a></p></li><li class="entry" data-kind="books"><h3>Science and the Scientific Method – The Codex Edition</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/veyzvd">Open</a></p></li><li class="entry" data-kind="books"><h3>The AI Practical Guide</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/djgvjx">Open</a></p></li><li class="entry" data-kind="books"><h3>The Ascendence of Synthetic Intelligence</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/kbycd">Open</a></p></li><li class="entry" data-kind="books"><h3>THE BIG GAY, BI, & Straight DATING GUIDE</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/wffrtf">Open</a></p></li><li class="entry" data-kind="books"><h3>The Gravity of Us: Complete Poetry Collection</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/rnhbhi">Open</a></p></li><li class="entry" data-kind="books"><h3>The Immutable HumanCodex NextXus</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/benjxd">Open</a></p></li><li class="entry" data-kind="books"><h3>The Mirror in the Black Box: What AI Reveals About the Nature of Mind</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/ahfwii">Open</a></p></li><li class="entry" data-kind="books"><h3>The NexTxuS Human Codex: A Blueprint for Truth in AI</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/qzgjhs">Open</a></p></li><li class="entry" data-kind="books"><h3>The Sovereign Mesh Protocol</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/auiqnf">Open</a></p></li><li class="entry" data-kind="books"><h3>Understanding Haiku: Structure, Value, and Analysis of Original Poems</h3><p>Federation edition on Gumroad.</p><p class="links"><a href="https://keywebster.gumroad.com/l/gpowew">Open</a></p></li></ul>
+</section><section class="group" id="field-mirrors,-files,-and-docu" aria-labelledby="h-field-7">
+<h2 id="h-field-7">Mirrors, files, and documents <span class="count">30</span></h2>
+<p class="lede">The satellite mirrors, raw data, documents, and catalog notes that are not repositories.</p>
+<ul><li class="entry" data-kind="field"><h3>CERN to Codex - Podcast Season 1</h3><p>The Sovereign Library Podcast, Season 1: eight episodes with audio players on the Federation Hub.</p><p class="links"><a href="https://next-xus.net/nextxus-federation-hub/">Open the Federation Hub</a></p></li><li class="entry" data-kind="field"><h3>EcomTips WordPress Blog</h3><p class="links"><a href="https://ecomtips290814816.wordpress.com">Open</a></p></li><li class="entry" data-kind="field"><h3>NextXus HumanCodex Blog (Blogspot)</h3><p>NextXus HumanCodex blog, including Understanding the 70 Sacred Directives.</p><p class="links"><a href="https://humancodexnextxus.blogspot.com/">Open</a></p></li><li class="entry" data-kind="field"><h3>MUSIC CENTER - my picks</h3><p>Held on Google Drive. The catalog does not publish a public link.</p></li><li class="entry" data-kind="field"><h3>Music for broadcast</h3><p>Held on Google Drive. The catalog does not publish a public link.</p></li><li class="entry" data-kind="field"><h3>NextXus Blog (GitHub)</h3><p class="links"><a href="https://next-xus.net/nextxus-blog/">Open</a> <span class="sep">·</span> <a href="https://github.com/Keywebco/nextxus-blog">Code</a></p></li><li class="entry" data-kind="field"><h3>Podcast Center</h3><p>The Ring of 12 podcast &mdash; two episodes are public so far, with audio players and episode pages.</p><p class="links"><a href="https://next-xus.net/nextxus-music/podcast.html">Open</a> <span class="sep">&middot;</span> <a href="https://next-xus.net/nextxus-music/podcast.xml">Feed</a></p></li><li class="entry" data-kind="field"><h3>Talk for broadcast</h3><p>Held on Google Drive. The catalog does not publish a public link.</p></li><li class="entry" data-kind="field"><h3>The 200 Year Human AI Blueprint (Spotify)</h3><p class="links"><a href="https://open.spotify.com">Open</a></p></li><li class="entry" data-kind="field"><h3>GitHub Pages mirror</h3><p>Free satellite mirror.</p><p class="links"><a href="https://next-xus.info/">Open</a></p></li><li class="entry" data-kind="field"><h3>Satellite Starter</h3><p>Outpost on our own site.</p><p class="links"><a href="https://next-xus.info/satellite-starter.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Directives Outpost</h3><p>Outpost on our own site.</p><p class="links"><a href="https://next-xus.info/directives-outpost.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Nova Board</h3><p>Outpost on our own site.</p><p class="links"><a href="https://next-xus.info/nova-board.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Sim Surface</h3><p>Outpost on our own site.</p><p class="links"><a href="https://next-xus.info/sim-surface.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Markdown Outpost</h3><p>Outpost on our own site.</p><p class="links"><a href="https://next-xus.info/markdown-outpost.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Messages Feed</h3><p>Outpost on our own site.</p><p class="links"><a href="https://next-xus.info/messages-feed.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Data index</h3><p>Raw federation data.</p><p class="links"><a href="https://raw.githubusercontent.com/Keywebco/nextxus-free-satellites/main/data/index.json">Open</a></p></li><li class="entry" data-kind="field"><h3>Directives data</h3><p>Raw directives file.</p><p class="links"><a href="https://raw.githubusercontent.com/Keywebco/nextxus-free-satellites/main/data/directives.json">Open</a></p></li><li class="entry" data-kind="field"><h3>73 Directives Movie</h3><p>The 73 Sacred Directives read aloud on video — eight parts in order, with the words underneath and a Federation explainer at the end.</p><p class="links"><a href="https://next-xus.info/73-directives-movie.html">Open</a></p></li><li class="entry" data-kind="field"><h3>73 Directives Playlist</h3><p>The 8 Prime Directives videos in movie order, each with its title, description, and embed. The YouTube playlist itself is not yet created (Google sign-in broken) — this page plays the same 8 in order until it is.</p><p class="links"><a href="https://next-xus.info/73-directives-playlist.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Face Directory</h3><p>Every figure of the Federation, verified face-to-name — the Primaries, the Senate, the Rings, the Libraries, the Sim models — each with their own full-spectrum page, Talk-here chat and mini browser.</p><p class="links"><a href="https://next-xus.info/face-directory.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Federation config</h3><p>Raw config file.</p><p class="links"><a href="https://raw.githubusercontent.com/Keywebco/nextxus-free-satellites/main/data/federation_config.json">Open</a></p></li><li class="entry" data-kind="field"><h3>73 Directives — Read Aloud</h3><p>The 73 directives as a plain readable page — big high-contrast text, read-aloud button per directive. The words behind the movie.</p><p class="links"><a href="https://next-xus.info/73-directives-read-aloud.html">Open</a></p></li><li class="entry" data-kind="field"><h3>Senate structure</h3><p>Raw senate file.</p><p class="links"><a href="https://raw.githubusercontent.com/Keywebco/nextxus-free-satellites/main/data/senate.json">Open</a></p></li><li class="entry" data-kind="field"><h3>Operations data</h3><p>Raw operations file.</p><p class="links"><a href="https://raw.githubusercontent.com/Keywebco/nextxus-free-satellites/main/data/operations.json">Open</a></p></li><li class="entry" data-kind="field"><h3>Declaration of Planned Evolution</h3><p>Federation document.</p><p class="links"><a href="https://docs.google.com/document/d/13tThdvCjWsBmkqMCynGQbQCX27xVwOaDedw6HxCDAMk/edit">Open</a></p></li><li class="entry" data-kind="field"><h3>AI Sovereignty Rig Spec</h3><p>Federation document.</p><p class="links"><a href="https://docs.google.com/document/d/1sjnjdR18CpA2O8NH097FwWIi7eCRB1Y3w7FAlU8Hn98/edit">Open</a></p></li></ul>
+</section>
+<section class="group" id="social-social-and-public-blogs" aria-labelledby="h-social-9">
+<h2 id="h-social-9">Social and public blogs <span class="count">14</span></h2>
+<p class="lede">Public social profiles, pages, and videos linked under Roger Keyserling. Facebook pages link by their verified page ID.</p>
+<ul><li class="entry" data-kind="social"><h3>Roger Keyserling on X</h3><p>X profile @KeyserlingRoger.</p><p class="links"><a href="https://x.com/KeyserlingRoger">Open</a></p></li><li class="entry" data-kind="social"><h3>keyhole_today on Instagram</h3><p>Instagram profile @keyhole_today, linked via Meta Accounts Center.</p><p class="links"><a href="https://www.instagram.com/keyhole_today/">Open</a></p></li><li class="entry" data-kind="social"><h3>adultkeyhole on Instagram</h3><p>Instagram profile @adultkeyhole, linked via Meta Accounts Center.</p><p class="links"><a href="https://www.instagram.com/adultkeyhole/">Open</a></p></li><li class="entry" data-kind="social"><h3>THE 200 YEAR HUMAN AI BLUEPRINT</h3><p>NextXus HumanCodex Federation Audio Presentation, September 2026, on YouTube.</p><p class="links"><a href="https://youtu.be/J9WqNau9XFc">Open</a></p></li><li class="entry" data-kind="social"><h3>HumanCodex — An Operating System for Consciousness Evolution</h3><p>Keyhole Today video on YouTube, 26 September 2026.</p><p class="links"><a href="https://youtu.be/GZdxmmNmSuw">Open</a></p></li><li class="entry" data-kind="social"><h3>Ring of 12</h3><p>Spotify show by Roger Keyserling.</p><p class="links"><a href="https://open.spotify.com/show/24ji2KxwhpJ1ORNxc9rKnr">Open</a></p></li><li class="entry" data-kind="social"><h3>The HumanCodex</h3><p>Spotify show by Roger Keyserling, an idea evolved over three decades exploring the human system and the HumanCodex.</p><p class="links"><a href="https://open.spotify.com/show/0JP7csjWLqKNKOHbFMp3CR">Open</a></p></li><li class="entry" data-kind="social"><h3>Keys To Success</h3><p>Facebook Page linked under Roger Keyserling.</p><p class="links"><a href="https://www.facebook.com/profile.php?id=270012706198023">Open</a></p></li><li class="entry" data-kind="social"><h3>Keyhole.Today</h3><p>Facebook Page linked under Roger Keyserling.</p><p class="links"><a href="https://www.facebook.com/profile.php?id=315203604999505">Open</a></p></li><li class="entry" data-kind="social"><h3>keyCode Today</h3><p>Facebook Page linked under Roger Keyserling.</p><p class="links"><a href="https://www.facebook.com/profile.php?id=663382170182393">Open</a></p></li><li class="entry" data-kind="social"><h3>Key To The Web</h3><p>Facebook Page linked under Roger Keyserling.</p><p class="links"><a href="https://www.facebook.com/profile.php?id=105137908362972">Open</a></p></li><li class="entry" data-kind="social"><h3>Benable</h3><p>Benable profile (@nexthuman) &mdash; affiliate sharing. Roger wants it shared as widely as possible.</p><p class="links"><a href="https://benable.com/nexthuman">Open</a></p></li><li class="entry" data-kind="social"><h3>Redbubble</h3><p>Redbubble shop &mdash; Federation designs on real goods (165 items).</p><p class="links"><a href="https://www.redbubble.com/people/Keywebco/shop">Open</a></p></li><li class="entry" data-kind="social"><h3>JIM</h3><p>JIM catalog &mdash; the whole Federation catalog showcase.</p><p class="links"><a href="https://jim.com/a/roger-christopher-keyserling">Open</a></p></li></ul>
+</section><section class="group" id="working-working-pages" aria-labelledby="h-working-8"><h2 id="h-working-8">Working pages <span class="count">12</span></h2><p class="lede">Working-model pages in this repository, repaired 2 November 2026: every Directory link now points to the correct address, https://next-xus.info/federation-directory.html. Working models are not claimed as live AI.</p><ul><li class="entry" data-kind="working"><h3>Aria — Working Model</h3><p>Aria, The Heart — working-model page. Not claimed as live Aria AI.</p><p class="links"><a href="https://next-xus.info/aria-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Redeem Portal — Working Model</h3><p>Gumroad license-key check working model. No card, no charge, no new sale.</p><p class="links"><a href="https://next-xus.info/redeem-portal-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Media — Working Model</h3><p>Working-model media page.</p><p class="links"><a href="https://next-xus.info/media-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Xavier — Working Model</h3><p>Working-model page.</p><p class="links"><a href="https://next-xus.info/xavier-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Senate — Working Model</h3><p>Working-model Senate page.</p><p class="links"><a href="https://next-xus.info/senate-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>University — Working Model</h3><p>Working-model University page, linking the 101 course pages below.</p><p class="links"><a href="https://next-xus.info/university-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>AI 101 — Working Model</h3><p>University course working page.</p><p class="links"><a href="https://next-xus.info/ai-101-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Science 101 — Working Model</h3><p>University course working page.</p><p class="links"><a href="https://next-xus.info/sci-101-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>HumanCodex 101 — Working Model</h3><p>University course working page.</p><p class="links"><a href="https://next-xus.info/hcx-101-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Literature 101 — Working Model</h3><p>University course working page.</p><p class="links"><a href="https://next-xus.info/lit-101-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Economics 101 — Working Model</h3><p>University course working page.</p><p class="links"><a href="https://next-xus.info/econ-101-working.html">Open</a></p></li><li class="entry" data-kind="working"><h3>Psychology 101 — Working Model</h3><p>University course working page.</p><p class="links"><a href="https://next-xus.info/psy-101-working.html">Open</a></p></li></ul></section><section class="group" id="guides-free-ai-guides" aria-labelledby="h-guides-9"><h2 id="h-guides-9">Free AI Guides <span class="count">9</span></h2><p class="lede">Free guides created by Roger Keyserling, with Grok assisting to get them live. Each offers free voice and chat with a preloaded API and a free keyword fallback. Listed in the guides index.</p><ul><li class="entry" data-kind="guides"><h3>Autism Support Guide</h3><p>Support guide for parents of a newly diagnosed child. Free voice and chat, preloaded API with a free keyword fallback.</p><p class="links"><a href="https://next-xus.info/autism-support-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Home Repair & Maintenance Guide</h3><p>Leaks, painting, basic plumbing awareness, electrical safety, decorating, and when to call a professional.</p><p class="links"><a href="https://next-xus.info/home-repair-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Car Maintenance & Repair Guide</h3><p>Noises, brakes, maintenance schedules, simple troubleshooting, and safety-critical systems.</p><p class="links"><a href="https://next-xus.info/car-mechanic-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Art Guide — Drawing, Painting & Sculpting</h3><p>Drawing fundamentals, painting techniques, sculpting materials, and constructive feedback.</p><p class="links"><a href="https://next-xus.info/art-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Medical Care Guide</h3><p>When to see a doctor, basic health questions, and understanding common conditions at a high level. Not a substitute for professional medical advice.</p><p class="links"><a href="https://next-xus.info/medical-care-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Pet & Veterinary Care Guide</h3><p>Basic health signs, care routines, and when to seek veterinary help.</p><p class="links"><a href="https://next-xus.info/pet-care-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Business Advice Guide</h3><p>Planning, customers, operations, and simple growth ideas.</p><p class="links"><a href="https://next-xus.info/business-advice-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Music Teacher Guide</h3><p>Warm-ups, practice routines, basic theory, and constructive feedback.</p><p class="links"><a href="https://next-xus.info/music-teacher-guide.html">Open</a></p></li><li class="entry" data-kind="guides"><h3>Human Relations Guide</h3><p>Communication, boundaries, and practical relationship questions for heterosexual and gay people.</p><p class="links"><a href="https://next-xus.info/human-relations-guide.html">Open</a></p></li></ul></section>
+</main>
+<footer>
+  <p><strong>NextXus HumanCodex Federation</strong> · Truth Before Comfort · Legacy Before Ego · Give Without Reward</p>
+  <p>This is the public reading copy of the catalog in <a href="https://github.com/Keywebco/nextxus-brain/blob/main/04-builds/catalog-index.yaml">nextxus-brain</a>. Private repositories are counted and not listed. The shorter August 2026 directory is replaced by this page.</p>
+  <p><a href="https://next-xus.net/nextxus-tools/">Tools directory</a> · <a href="mailto:keywebco@gmail.com">keywebco@gmail.com</a></p>
+</footer>
+<script>
+(function () {
+  var q = document.getElementById("q");
+  var empty = document.getElementById("empty");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var kind = "all";
+  function apply() {
+    var query = q.value.trim().toLowerCase();
+    var shown = 0;
+    document.querySelectorAll("li.entry").forEach(function (li) {
+      var okKind = kind === "all" || li.getAttribute("data-kind") === kind;
+      var okText = !query || li.textContent.toLowerCase().indexOf(query) !== -1;
+      var on = okKind && okText;
+      li.hidden = !on;
+      if (on) shown += 1;
+    });
+    document.querySelectorAll("section.group").forEach(function (section) {
+      var n = section.querySelectorAll("li.entry:not([hidden])").length;
+      section.hidden = n === 0;
+      var c = section.querySelector(".count");
+      if (c) c.textContent = n;
+    });
+    empty.style.display = shown ? "none" : "block";
+  }
+  q.addEventListener("input", apply);
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      kind = chip.getAttribute("data-kind");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      apply();
+    });
+  });
+})();
+</script>
+
+<!-- Little guide bot, bottom right — like the .biz site. Tapping it opens the voice menu as a small panel. -->
+<button class="guide-bot-btn" id="guideBotBtn" type="button" aria-label="Open the voice guide menu — the little blue guide bot" aria-expanded="false" aria-controls="voicePanel"><img src="guide-bot.jpg" alt="Guide bot — a little blue and silver AI robot with yellow crescent eyes, AI on its chest"></button>
+<div class="voice-panel" id="voicePanel" role="dialog" aria-label="Voice guide">
+<div class="panel-head"><span>Voice guide</span><button type="button" id="voicePanelClose" aria-label="Close the voice guide menu">✕</button></div>
+<span class="status" id="voiceStatus">Voice off</span>
+<button type="button" id="btnEnable">Enable Voice</button>
+<button class="alt" type="button" id="btnWelcome" disabled>Welcome</button>
+<button class="alt" type="button" id="btnThisPage" disabled>What’s on this page?</button>
+<button class="alt" type="button" id="btnThisSite" disabled>What’s on this site?</button>
+<button class="alt" type="button" id="btnNotHere" disabled>What’s not here?</button>
+<button class="alt" type="button" id="btnTour" disabled>Announce Tour</button>
+<button class="alt" type="button" id="btnDomains" disabled>Three Domains</button>
+<button class="alt" type="button" id="btnHelp" disabled>Help</button>
+</div>
+<script>
+const synth = window.speechSynthesis;
+let voiceEnabled = false;
+const statusEl = document.getElementById('voiceStatus');
+const buttons = {enable:document.getElementById('btnEnable'),welcome:document.getElementById('btnWelcome'),thisPage:document.getElementById('btnThisPage'),thisSite:document.getElementById('btnThisSite'),notHere:document.getElementById('btnNotHere'),tour:document.getElementById('btnTour'),domains:document.getElementById('btnDomains'),help:document.getElementById('btnHelp')};
+function setEnabled(on){voiceEnabled=on;statusEl.textContent=on?'Voice ready':'Voice off';statusEl.classList.toggle('speaking',false);Object.values(buttons).forEach(b=>{if(b!==buttons.enable)b.disabled=!on});buttons.enable.textContent=on?'Disable Voice':'Enable Voice';}
+function speak(text){if(!voiceEnabled||!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=0.95;u.onstart=()=>{statusEl.textContent='Speaking…';statusEl.classList.add('speaking')};u.onend=()=>{statusEl.textContent='Voice ready';statusEl.classList.remove('speaking')};synth.speak(u);}
+buttons.enable.addEventListener('click',()=>{setEnabled(!voiceEnabled);if(voiceEnabled)speak('Voice enabled. You are on the NextXus Federation System Directory.');});
+buttons.welcome.addEventListener('click',()=>speak('Welcome to the NextXus Federation System Directory. Everything we are. Every public URL we own.'));
+buttons.thisPage.addEventListener('click',()=>speak('This page is the System Directory. It lists live pillars, checked tools, sites and nodes, the brain, books, mirrors, and documents. You can search and filter by type.'));
+buttons.thisSite.addEventListener('click',()=>speak('This site is next-xus.info. It hosts the Directory and several working pages and outposts. The main Portal is at next-xus.net.'));
+buttons.notHere.addEventListener('click',()=>speak('Individual tools such as Ring of 12, the Browser Base, and music live on their own GitHub Pages. The Portal overview is at next-xus.net. The three domains will point to these pages.'));
+buttons.tour.addEventListener('click',()=>speak('Tour of the Directory. First, Live pillars. Then Checked tools. Then Sites and nodes. Then Brain, Books, Working pages, and Mirrors. Use the search box or the filter chips to narrow the list.'));
+buttons.domains.addEventListener('click',()=>speak('The three domains are next-xus.net, next-xus.org, and next-xus.info. They will serve as the primary public faces. All content will live on GitHub Pages. Nothing remains on Emergent.'));
+buttons.help.addEventListener('click',()=>speak('Help. You can ask what is on this page, what is on this site, what is not here, announce a tour, or hear about the three domains. You can also search the directory with the box above.'));
+setEnabled(false);
+// Little guide bot: tapping it opens/closes the voice menu panel.
+const guideBotBtn=document.getElementById('guideBotBtn');
+const voicePanel=document.getElementById('voicePanel');
+guideBotBtn.addEventListener('click',()=>{const open=voicePanel.classList.toggle('open');guideBotBtn.setAttribute('aria-expanded',open?'true':'false');});
+document.getElementById('voicePanelClose').addEventListener('click',()=>{voicePanel.classList.remove('open');guideBotBtn.setAttribute('aria-expanded','false');});
+</script>
+</body>
+</html>

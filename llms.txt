@@ -14,4 +14,4 @@ This site is Free satellite templates for the Federation (next-xus.info).
 - [Main site](https://next-xus.net/): Federation front door
 - [Learning and truth tools](https://next-xus.org/): courses, research, and source-checked inquiry
 - [Free satellites](https://next-xus.info/): zero-cost outpost templates
-- [Storefront](https://next-xus.com/): books, SIMs, and services
+- [Storefront](https://next-xus.biz/): books, SIMs, and services

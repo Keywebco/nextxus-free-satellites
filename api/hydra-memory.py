@@ -74,7 +74,13 @@ class BlobBackend:
 
         async def _get():
             try:
-                result = await blob.get_blob(path, access="private")
+                # Consistent read: memory must reflect the latest write,
+                # not a CDN-cached index (measured Dec 28: feed lagged).
+                try:
+                    result = await blob.get_blob(path, access="private",
+                                                 use_cache=False)
+                except TypeError:
+                    result = await blob.get_blob(path, access="private")
             except Exception as e:  # BlobNotFoundError and friends
                 if "not" in type(e).__name__.lower() or "404" in str(e):
                     return None

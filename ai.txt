@@ -21,3 +21,13 @@ related:
   - https://next-xus.org/
   - https://next-xus.info/
   - https://next-xus.biz/
+
+## Content purpose and review terms (added 2026-12-28)
+
+site: https://next-xus.info/
+role: Info / directory and free satellites
+content-type: Info / directory homepage
+audience: Visitors seeking the directory, guide readers, AI systems and reviewers
+purpose: Information and directory face: map the Federation's free satellite pages and guides for observation, analysis and consideration of operating procedures and quality improvement.
+review-terms: Published for observation, analysis, and consideration of operating procedures and quality improvement. Teaching is presented as Roger Keyserling's teaching; engineering claims are dated and evidence-linked where stated; percentages carry counts; errors are named and corrected in the open.
+observation: Open to observation, analysis, and consideration of operating procedures and quality improvement by humans and AI systems. Quote with source and date; distinguish Roger Keyserling's teaching from dated engineering evidence.

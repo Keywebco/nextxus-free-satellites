@@ -22,6 +22,8 @@ import json
 import os
 import re
 import secrets
+import threading
+import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
@@ -102,6 +104,28 @@ class BlobBackend:
 
         return self._run(_put())
 
+    def create_json(self, path, obj) -> bool:
+        """Create only if absent. Returns False when the path already exists."""
+        try:
+            self.put_json(path, obj, overwrite=False)
+            return True
+        except Exception as e:
+            name = type(e).__name__.lower()
+            if "exist" in name or "precondition" in name or "already" in str(e).lower():
+                return False
+            raise
+
+    def delete(self, path) -> None:
+        from vercel import blob
+
+        self._run(blob.delete_blob(path))
+
+
+LOCK_PATH = f"{PREFIX}/index.lock"
+LOCK_STALE_SECONDS = 30
+LOCK_WAIT_SECONDS = 10
+_PROCESS_LOCK = threading.Lock()
+
 
 class MemoryService:
     def __init__(self, backend=None):
@@ -162,9 +186,43 @@ class MemoryService:
             return {"entries": [], "updated_at": None}
         return index
 
+    # -- index write lock ---------------------------------------------------
+    # The index is one JSON blob rewritten read-modify-write. Without a lock,
+    # two overlapping writes both read the same index and the later put drops
+    # the earlier write's index row (synthetic test, Dec 30). A lock blob
+    # created with overwrite disabled serializes index updates across
+    # serverless instances; a process lock covers threads in one instance.
+    def _acquire_index_lock(self) -> str:
+        token = secrets.token_hex(8)
+        deadline = time.monotonic() + LOCK_WAIT_SECONDS
+        while True:
+            if self.backend.create_json(LOCK_PATH, {"token": token, "at": time.time()}):
+                return token
+            held = self.backend.get_json(LOCK_PATH)
+            if isinstance(held, dict) and time.time() - float(held.get("at") or 0) > LOCK_STALE_SECONDS:
+                try:
+                    self.backend.delete(LOCK_PATH)
+                except Exception:
+                    pass
+                continue
+            if time.monotonic() > deadline:
+                raise RuntimeError("shared memory is busy; retry the write")
+            time.sleep(0.15)
+
+    def _release_index_lock(self, token) -> None:
+        held = self.backend.get_json(LOCK_PATH)
+        if isinstance(held, dict) and held.get("token") == token:
+            self.backend.delete(LOCK_PATH)
+
     @staticmethod
     def can_read(entry, unit):
         visibility = entry.get("visibility") or "federation"
+        if visibility == "private":
+            # Private entries are readable only by their owning authenticated
+            # unit, whatever its role (public-role owners included).
+            return bool(unit.get("authenticated")) \
+                and entry.get("unit_id") == unit["unit_id"] \
+                and entry.get("role") == unit["role"]
         if visibility not in _READ.get(unit["role"], {"public"}):
             return False
         if visibility in ("customer", "private"):
@@ -178,6 +236,14 @@ class MemoryService:
     def write_entry(self, unit, raw):
         if not unit.get("authenticated"):
             raise PermissionError("durable writes require an enrolled unit token")
+        with _PROCESS_LOCK:
+            token = self._acquire_index_lock()
+            try:
+                return self._write_entry_locked(unit, raw)
+            finally:
+                self._release_index_lock(token)
+
+    def _write_entry_locked(self, unit, raw):
         index = self._index()
         today = _now()[:10]
         mine_today = sum(
@@ -205,7 +271,13 @@ class MemoryService:
         }
         if not entry["question"] and not entry["proposal"]:
             raise ValueError("empty entry")
-        self.backend.put_json(f"{PREFIX}/entries/{entry_id}.json", entry)
+        entry_path = f"{PREFIX}/entries/{entry_id}.json"
+        existing = self.backend.get_json(entry_path)
+        if isinstance(existing, dict) and (
+                existing.get("unit_id") != unit["unit_id"]
+                or existing.get("role") != unit["role"]):
+            raise PermissionError("entry_id already belongs to another unit")
+        self.backend.put_json(entry_path, entry)
         index["entries"] = [e for e in index["entries"]
                             if e.get("entry_id") != entry_id]
         index["entries"].append({**entry, "proposal": entry["proposal"][:1000]})
@@ -239,7 +311,12 @@ class MemoryService:
             readable = [e for e in readable
                         if (str(e.get("recorded_at") or ""),
                             str(e.get("entry_id") or "")) > key]
-        page = readable[-limit:]
+        if since:
+            # Incremental poll: oldest unseen first, so a backlog larger than
+            # the limit is not skipped when the cursor advances.
+            page = readable[:limit]
+        else:
+            page = readable[-limit:]
         cursor = (f"{page[-1].get('recorded_at')}|{page[-1].get('entry_id')}"
                   if page else since)
         return {**base, "switch": "on", "entries": page, "count": len(page),

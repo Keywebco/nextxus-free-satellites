@@ -71,7 +71,7 @@ class BlobBackend:
     def _run(self, coro):
         return asyncio.run(coro)
 
-    def get_json(self, path):
+    def get_json(self, path, *, with_etag=False):
         from vercel import blob
 
         async def _get():
@@ -87,9 +87,15 @@ class BlobBackend:
                 if "not" in type(e).__name__.lower() or "404" in str(e):
                     return None
                 raise
-            return json.loads(result.body.decode("utf-8"))
+            value = json.loads(result.body.decode("utf-8"))
+            if with_etag:
+                return value, getattr(result.metadata, "etag", None)
+            return value
 
-        return self._run(_get())
+        result = self._run(_get())
+        if with_etag and result is None:
+            return None, None
+        return result
 
     def put_json(self, path, obj, *, overwrite=True):
         from vercel import blob
@@ -115,10 +121,28 @@ class BlobBackend:
                 return False
             raise
 
-    def delete(self, path) -> None:
+    def delete(self, path, *, if_match=None) -> bool:
+        """Delete a blob. With if_match, delete only if its ETag is unchanged.
+
+        Returns False when the conditional delete was refused because the
+        blob changed since it was read.
+        """
         from vercel import blob
 
-        self._run(blob.delete_blob(path))
+        async def _delete():
+            if if_match is None:
+                await blob.delete_blob(path)
+            else:
+                await blob.delete_blob(path, if_match=if_match)
+
+        try:
+            self._run(_delete())
+            return True
+        except Exception as e:
+            name = type(e).__name__.lower()
+            if if_match is not None and ("precondition" in name or "412" in str(e)):
+                return False
+            raise
 
 
 LOCK_PATH = f"{PREFIX}/index.lock"
@@ -192,27 +216,58 @@ class MemoryService:
     # the earlier write's index row (synthetic test, Dec 30). A lock blob
     # created with overwrite disabled serializes index updates across
     # serverless instances; a process lock covers threads in one instance.
+    def _read_lock(self):
+        """Return (lock_record_or_None, etag_or_None)."""
+        try:
+            value = self.backend.get_json(LOCK_PATH, with_etag=True)
+        except TypeError:
+            return self.backend.get_json(LOCK_PATH), None
+        if isinstance(value, tuple):
+            return value
+        return value, None
+
+    def _delete_lock_if_unchanged(self, held, etag) -> bool:
+        """Compare-and-delete: remove the lock only if it is still the record we read."""
+        if etag is not None:
+            try:
+                return self.backend.delete(LOCK_PATH, if_match=etag) is not False
+            except TypeError:
+                pass
+        # Backend without ETags: compare the unique owner token under the
+        # backend's own lock when it offers compare_delete, else re-read.
+        compare = getattr(self.backend, "compare_delete", None)
+        if callable(compare):
+            return bool(compare(LOCK_PATH, held))
+        current = self.backend.get_json(LOCK_PATH)
+        if current != held:
+            return False
+        self.backend.delete(LOCK_PATH)
+        return True
+
     def _acquire_index_lock(self) -> str:
-        token = secrets.token_hex(8)
+        token = secrets.token_hex(16)
         deadline = time.monotonic() + LOCK_WAIT_SECONDS
         while True:
             if self.backend.create_json(LOCK_PATH, {"token": token, "at": time.time()}):
                 return token
-            held = self.backend.get_json(LOCK_PATH)
+            held, etag = self._read_lock()
             if isinstance(held, dict) and time.time() - float(held.get("at") or 0) > LOCK_STALE_SECONDS:
-                try:
-                    self.backend.delete(LOCK_PATH)
-                except Exception:
-                    pass
+                # Only break the stale lock if it is unchanged since we read it,
+                # so a lock another writer has since replaced is never deleted.
+                self._delete_lock_if_unchanged(held, etag)
                 continue
             if time.monotonic() > deadline:
                 raise RuntimeError("shared memory is busy; retry the write")
             time.sleep(0.15)
 
-    def _release_index_lock(self, token) -> None:
+    def _lock_is_mine(self, token) -> bool:
         held = self.backend.get_json(LOCK_PATH)
+        return isinstance(held, dict) and held.get("token") == token
+
+    def _release_index_lock(self, token) -> None:
+        held, etag = self._read_lock()
         if isinstance(held, dict) and held.get("token") == token:
-            self.backend.delete(LOCK_PATH)
+            self._delete_lock_if_unchanged(held, etag)
 
     @staticmethod
     def can_read(entry, unit):
@@ -239,11 +294,11 @@ class MemoryService:
         with _PROCESS_LOCK:
             token = self._acquire_index_lock()
             try:
-                return self._write_entry_locked(unit, raw)
+                return self._write_entry_locked(unit, raw, token)
             finally:
                 self._release_index_lock(token)
 
-    def _write_entry_locked(self, unit, raw):
+    def _write_entry_locked(self, unit, raw, lock_token=None):
         index = self._index()
         today = _now()[:10]
         mine_today = sum(
@@ -278,13 +333,33 @@ class MemoryService:
                 or existing.get("role") != unit["role"]):
             raise PermissionError("entry_id already belongs to another unit")
         self.backend.put_json(entry_path, entry)
+        # Monotonic write sequence: lets cursor polling find entries written
+        # after the cursor even when their caller-supplied recorded_at is older.
+        legacy = [e for e in index["entries"] if not isinstance(e.get("seq"), int)]
+        if legacy:
+            # Give rows written before seq existed a seq in their recorded_at
+            # order, below every later write, so old cursors keep working.
+            legacy.sort(key=lambda e: (str(e.get("recorded_at") or ""),
+                                       str(e.get("entry_id") or "")))
+            for n, e in enumerate(legacy, start=1):
+                e["seq"] = n
+            legacy_ids = {id(e) for e in legacy}
+            for e in index["entries"]:
+                if id(e) not in legacy_ids and isinstance(e.get("seq"), int):
+                    e["seq"] += len(legacy)
+        next_seq = max([e["seq"] for e in index["entries"]
+                        if isinstance(e.get("seq"), int)] + [0]) + 1
         index["entries"] = [e for e in index["entries"]
                             if e.get("entry_id") != entry_id]
-        index["entries"].append({**entry, "proposal": entry["proposal"][:1000]})
+        index["entries"].append({**entry, "proposal": entry["proposal"][:1000], "seq": next_seq})
         index["entries"].sort(key=lambda e: (str(e.get("recorded_at") or ""),
                                              str(e.get("entry_id") or "")))
         index["entries"] = index["entries"][-MAX_INDEX_ENTRIES:]
         index["updated_at"] = _now()
+        # Fence: if this writer stalled past the stale threshold and another
+        # writer took the lock, do not overwrite the index with a stale copy.
+        if not self._lock_is_mine(lock_token):
+            raise RuntimeError("shared memory lock was lost before the index write; retry the write")
         self.backend.put_json(INDEX_PATH, index)
         return {"ok": True, "entry_id": entry_id, "visibility": visibility,
                 "durable": True, "authenticated": True,
@@ -305,12 +380,29 @@ class MemoryService:
             return {**base, "switch": "off", "entries": [], "count": 0,
                     "next_cursor": since,
                     "note": "live feed switch is off; Hydra feeds nothing"}
-        readable = [e for e in self._index()["entries"] if self.can_read(e, unit)]
+        index_entries = self._index()["entries"]
+        readable = [e for e in index_entries if self.can_read(e, unit)]
         if since:
             key = tuple(str(since).split("|", 1) + [""])[:2]
-            readable = [e for e in readable
-                        if (str(e.get("recorded_at") or ""),
-                            str(e.get("entry_id") or "")) > key]
+            cursor_seq = None
+            for e in index_entries:
+                if (f"{e.get('recorded_at')}|{e.get('entry_id')}" == str(since)
+                        and isinstance(e.get("seq"), int)):
+                    cursor_seq = e["seq"]
+                    break
+            if cursor_seq is not None:
+                # Entries that carry a seq are new since the cursor if their seq
+                # is higher, whatever their recorded_at. Legacy rows without a
+                # seq keep the recorded_at ordering.
+                readable = [e for e in readable
+                            if (e["seq"] > cursor_seq if isinstance(e.get("seq"), int)
+                                else (str(e.get("recorded_at") or ""),
+                                      str(e.get("entry_id") or "")) > key)]
+                readable.sort(key=lambda e: (e["seq"] if isinstance(e.get("seq"), int) else -1))
+            else:
+                readable = [e for e in readable
+                            if (str(e.get("recorded_at") or ""),
+                                str(e.get("entry_id") or "")) > key]
         if since:
             # Incremental poll: oldest unseen first, so a backlog larger than
             # the limit is not skipped when the cursor advances.
@@ -319,6 +411,7 @@ class MemoryService:
             page = readable[-limit:]
         cursor = (f"{page[-1].get('recorded_at')}|{page[-1].get('entry_id')}"
                   if page else since)
+        page = [{k: v for k, v in e.items() if k != "seq"} for e in page]
         return {**base, "switch": "on", "entries": page, "count": len(page),
                 "readable_total": len(readable), "next_cursor": cursor}
 
@@ -342,6 +435,7 @@ class MemoryService:
         chosen = [e for _, _, e in scored[:max(1, min(10, int(max_entries)))]]
         chosen.sort(key=lambda e: (str(e.get("recorded_at") or ""),
                                    str(e.get("entry_id") or "")))
+        chosen = [{k: v for k, v in e.items() if k != "seq"} for e in chosen]
         return {"ok": True, "entries": chosen, "durable": True,
                 "authenticated": bool(unit.get("authenticated")),
                 "role": unit["role"], "unit_id": unit["unit_id"]}

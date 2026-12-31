@@ -51,6 +51,13 @@ _DEFAULT_WRITE = {
 }
 PREFIX = "hydra-memory"
 INDEX_PATH = f"{PREFIX}/index.json"
+# AXIOM gate Dec 31 2026: append slots. Each acknowledged index row is
+# also created create-only in a numbered slot before the index rewrite, so
+# a writer stalled past the stale-lock threshold cannot erase another
+# acknowledged write by overwriting the index with its stale copy: after
+# its put it detects the lost lock and repairs the index by merging the
+# contiguous slot rows around its own slot (append-merge, not overwrite).
+SLOT_PREFIX = f"{PREFIX}/index-slots/"
 MAX_BODY = 64 * 1024
 MAX_INDEX_ENTRIES = 5000
 DAILY_WRITE_CAP = 100
@@ -210,6 +217,49 @@ class MemoryService:
             return {"entries": [], "updated_at": None}
         return index
 
+    # -- append slots (AXIOM stalled-writer repair) -------------------------
+    @staticmethod
+    def _slot_path(n):
+        return f"{SLOT_PREFIX}{int(n):08d}.json"
+
+    def _claim_slot(self, row, start):
+        for n in range(max(1, int(start)), max(1, int(start)) + MAX_INDEX_ENTRIES):
+            if self.backend.create_json(self._slot_path(n), {**row, "slot": n}):
+                return n
+        raise RuntimeError("shared memory slot space exhausted; retry the write")
+
+    def _slot_rows_around(self, center):
+        rows = {}
+        center = int(center)
+        for step in (0, -1, 1):
+            n = center
+            while 1 <= n <= center + MAX_INDEX_ENTRIES:
+                if step == 0 and n != center:
+                    break
+                row = self.backend.get_json(self._slot_path(n))
+                if not isinstance(row, dict) or not row.get("entry_id"):
+                    break
+                rows[row["entry_id"]] = row
+                if step == 0:
+                    break
+                n += step
+                if abs(n - center) > MAX_INDEX_ENTRIES:
+                    break
+        return rows
+
+    @staticmethod
+    def _merge_index_rows(entries, extra_rows):
+        by_id = {}
+        for row in list(entries or []) + list(extra_rows or []):
+            if not isinstance(row, dict) or not row.get("entry_id"):
+                continue
+            old = by_id.get(row["entry_id"])
+            if old is None or (row.get("slot") or 0) >= (old.get("slot") or 0):
+                by_id[row["entry_id"]] = row
+        merged = sorted(by_id.values(), key=lambda e: (
+            str(e.get("recorded_at") or ""), str(e.get("entry_id") or "")))
+        return merged[-MAX_INDEX_ENTRIES:]
+
     # -- index write lock ---------------------------------------------------
     # The index is one JSON blob rewritten read-modify-write. Without a lock,
     # two overlapping writes both read the same index and the later put drops
@@ -349,9 +399,10 @@ class MemoryService:
                     e["seq"] += len(legacy)
         next_seq = max([e["seq"] for e in index["entries"]
                         if isinstance(e.get("seq"), int)] + [0]) + 1
+        row = {**entry, "proposal": entry["proposal"][:1000], "seq": next_seq}
         index["entries"] = [e for e in index["entries"]
                             if e.get("entry_id") != entry_id]
-        index["entries"].append({**entry, "proposal": entry["proposal"][:1000], "seq": next_seq})
+        index["entries"].append(row)
         index["entries"].sort(key=lambda e: (str(e.get("recorded_at") or ""),
                                              str(e.get("entry_id") or "")))
         index["entries"] = index["entries"][-MAX_INDEX_ENTRIES:]
@@ -360,7 +411,26 @@ class MemoryService:
         # writer took the lock, do not overwrite the index with a stale copy.
         if not self._lock_is_mine(lock_token):
             raise RuntimeError("shared memory lock was lost before the index write; retry the write")
+        # Append slot first (create-only): this row survives even if the
+        # index put below stalls and another writer is acknowledged first.
+        slot = self._claim_slot(row, next_seq)
+        row["slot"] = slot
         self.backend.put_json(INDEX_PATH, index)
+        if not self._lock_is_mine(lock_token):
+            # Stalled past stale threshold during the put: our stale index
+            # may have erased an acknowledged write. Repair by append-merge
+            # of contiguous slot rows under a fresh lock before acking.
+            repair_token = self._acquire_index_lock()
+            try:
+                current = self._index()
+                current["entries"] = self._merge_index_rows(
+                    current["entries"],
+                    list(self._slot_rows_around(slot).values()))
+                current["updated_at"] = _now()
+                self.backend.put_json(INDEX_PATH, current)
+                index = current
+            finally:
+                self._release_index_lock(repair_token)
         return {"ok": True, "entry_id": entry_id, "visibility": visibility,
                 "durable": True, "authenticated": True,
                 "index_entries": len(index["entries"])}

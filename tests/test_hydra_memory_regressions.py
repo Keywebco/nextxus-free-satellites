@@ -26,10 +26,14 @@ class Disk:
     def path(self, p):
         return self.root / hashlib.sha256(p.encode()).hexdigest()
 
-    def get_json(self, p):
+    def get_json(self, p, *, with_etag=False):
         with self.lock:
             f = self.path(p)
-            return json.loads(f.read_text()) if f.exists() else None
+            value = json.loads(f.read_text()) if f.exists() else None
+            if with_etag:
+                etag = hashlib.sha256(f.read_bytes()).hexdigest() if value is not None else None
+                return value, etag
+            return value
 
     def put_json(self, p, obj, *, overwrite=True):
         with self.lock:
@@ -45,11 +49,16 @@ class Disk:
         except FileExistsError:
             return False
 
-    def delete(self, p):
+    def delete(self, p, *, if_match=None):
         with self.lock:
             f = self.path(p)
+            if if_match is not None:
+                current = hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None
+                if current != if_match:
+                    return False
             if f.exists():
                 f.unlink()
+            return True
 
 
 A = {"role": "customer", "unit_id": "synthetic-a", "authenticated": True}

@@ -89,7 +89,15 @@ class BlobBackend:
                 raise
             value = json.loads(result.body.decode("utf-8"))
             if with_etag:
-                return value, getattr(result.metadata, "etag", None)
+                etag = getattr(result.metadata, "etag", None)
+                if not etag:
+                    # The GET ETag header is optional in SDK 0.13.8; the
+                    # metadata endpoint returns a required etag field.
+                    try:
+                        etag = (await blob.head_blob(path)).etag
+                    except Exception:
+                        etag = None
+                return value, etag or None
             return value
 
         result = self._run(_get())
@@ -233,13 +241,16 @@ class MemoryService:
                 return self.backend.delete(LOCK_PATH, if_match=etag) is not False
             except TypeError:
                 pass
-        # Backend without ETags: compare the unique owner token under the
-        # backend's own lock when it offers compare_delete, else re-read.
+        # Backend without ETags: use an atomic compare-delete on the unique
+        # owner token when the backend offers one.
         compare = getattr(self.backend, "compare_delete", None)
+        token = held.get("token") if isinstance(held, dict) else None
         if callable(compare):
-            return bool(compare(LOCK_PATH, held))
+            return bool(compare(LOCK_PATH, token))
+        # Otherwise re-read and delete only if the token still matches. This
+        # narrows the window but cannot close it without a conditional delete.
         current = self.backend.get_json(LOCK_PATH)
-        if current != held:
+        if not isinstance(current, dict) or token is None or current.get("token") != token:
             return False
         self.backend.delete(LOCK_PATH)
         return True
@@ -254,7 +265,12 @@ class MemoryService:
             if isinstance(held, dict) and time.time() - float(held.get("at") or 0) > LOCK_STALE_SECONDS:
                 # Only break the stale lock if it is unchanged since we read it,
                 # so a lock another writer has since replaced is never deleted.
-                self._delete_lock_if_unchanged(held, etag)
+                if not self._delete_lock_if_unchanged(held, etag):
+                    # Not deleted (changed meanwhile, or no safe conditional
+                    # delete available). Do not spin; fall through to the wait.
+                    if time.monotonic() > deadline:
+                        raise RuntimeError("shared memory is busy; retry the write")
+                    time.sleep(0.15)
                 continue
             if time.monotonic() > deadline:
                 raise RuntimeError("shared memory is busy; retry the write")
@@ -349,9 +365,16 @@ class MemoryService:
                     e["seq"] += len(legacy)
         next_seq = max([e["seq"] for e in index["entries"]
                         if isinstance(e.get("seq"), int)] + [0]) + 1
+        previous = next((e for e in index["entries"] if e.get("entry_id") == entry_id), None)
         index["entries"] = [e for e in index["entries"]
                             if e.get("entry_id") != entry_id]
-        index["entries"].append({**entry, "proposal": entry["proposal"][:1000], "seq": next_seq})
+        # An owner update keeps the entry's original sequence number, so a
+        # cursor that points at this entry still orders later writes after it.
+        if previous is not None and isinstance(previous.get("seq"), int):
+            row_seq = previous["seq"]
+        else:
+            row_seq = next_seq
+        index["entries"].append({**entry, "proposal": entry["proposal"][:1000], "seq": row_seq})
         index["entries"].sort(key=lambda e: (str(e.get("recorded_at") or ""),
                                              str(e.get("entry_id") or "")))
         index["entries"] = index["entries"][-MAX_INDEX_ENTRIES:]
@@ -385,11 +408,18 @@ class MemoryService:
         if since:
             key = tuple(str(since).split("|", 1) + [""])[:2]
             cursor_seq = None
+            cursor_id = str(since).split("|", 1)[1] if "|" in str(since) else None
             for e in index_entries:
-                if (f"{e.get('recorded_at')}|{e.get('entry_id')}" == str(since)
-                        and isinstance(e.get("seq"), int)):
+                if cursor_id is not None and e.get("entry_id") == cursor_id \
+                        and isinstance(e.get("seq"), int):
                     cursor_seq = e["seq"]
                     break
+            if cursor_seq is None:
+                for e in index_entries:
+                    if (f"{e.get('recorded_at')}|{e.get('entry_id')}" == str(since)
+                            and isinstance(e.get("seq"), int)):
+                        cursor_seq = e["seq"]
+                        break
             if cursor_seq is not None:
                 # Entries that carry a seq are new since the cursor if their seq
                 # is higher, whatever their recorded_at. Legacy rows without a

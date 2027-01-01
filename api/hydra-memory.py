@@ -65,6 +65,53 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+_INTERNAL_FIELDS = ("seq", "change_seq", "revs")
+MAX_REVISIONS = 20
+_CHANGE_CURSOR_RE = re.compile(r"^(.*)\|([^|]*)\|c(\d+)$")
+
+
+def _change_of(e):
+    if isinstance(e.get("change_seq"), int):
+        return e["change_seq"]
+    if isinstance(e.get("seq"), int):
+        return e["seq"]
+    return None
+
+
+def _parse_cursor(since):
+    """Return (recorded_at, entry_id, change_or_None) for a feed cursor."""
+    text = str(since)
+    m = _CHANGE_CURSOR_RE.match(text)
+    if m:
+        return m.group(1), m.group(2), int(m.group(3))
+    if "|" in text:
+        recorded_at, entry_id = text.split("|", 1)
+        return recorded_at, entry_id, None
+    return text, "", None
+
+
+def _legacy_cursor_change(entry, cursor_recorded_at):
+    """Change position for an old-style cursor recorded_at|entry_id.
+
+    Uses the latest recorded revision of the cursor entry that had the
+    cursor's recorded_at. If the entry has since changed its recorded_at and
+    no revision matches, assume the reader saw the entry's first version.
+    Otherwise assume the reader saw the entry's current version.
+    """
+    revs = [r for r in (entry.get("revs") or [])
+            if isinstance(r, list) and len(r) == 2 and isinstance(r[0], int)]
+    matches = [r[0] for r in revs if str(r[1]) == str(cursor_recorded_at)]
+    if matches:
+        return max(matches)
+    if str(entry.get("recorded_at") or "") != str(cursor_recorded_at):
+        candidates = [r[0] for r in revs]
+        if isinstance(entry.get("seq"), int):
+            candidates.append(entry["seq"])
+        if candidates:
+            return min(candidates)
+    return _change_of(entry)
+
+
 class BlobBackend:
     """Private Vercel Blob storage via the official Python SDK."""
 
@@ -365,6 +412,19 @@ class MemoryService:
                     e["seq"] += len(legacy)
         next_seq = max([e["seq"] for e in index["entries"]
                         if isinstance(e.get("seq"), int)] + [0]) + 1
+        # Change sequence: a fresh number on every write, owner updates
+        # included, so incremental readers can be told about edits to entries
+        # they already received while seq keeps the entry's original position.
+        def _change(e):
+            if isinstance(e.get("change_seq"), int):
+                return e["change_seq"]
+            return e["seq"] if isinstance(e.get("seq"), int) else 0
+        next_change = max([_change(e) for e in index["entries"]]
+                          + [e["seq"] for e in index["entries"] if isinstance(e.get("seq"), int)]
+                          + [0]) + 1
+        # Revision history lets an older cursor (recorded_at|entry_id, issued
+        # before change tracking or rebuilt by a caller) be placed at the
+        # revision the reader actually saw.
         previous = next((e for e in index["entries"] if e.get("entry_id") == entry_id), None)
         index["entries"] = [e for e in index["entries"]
                             if e.get("entry_id") != entry_id]
@@ -374,7 +434,14 @@ class MemoryService:
             row_seq = previous["seq"]
         else:
             row_seq = next_seq
-        index["entries"].append({**entry, "proposal": entry["proposal"][:1000], "seq": row_seq})
+        revs = []
+        if previous is not None:
+            revs = [r for r in (previous.get("revs") or []) if isinstance(r, list) and len(r) == 2]
+            if not revs:
+                revs = [[_change(previous), str(previous.get("recorded_at") or "")]]
+        revs = (revs + [[next_change, entry["recorded_at"]]])[-MAX_REVISIONS:]
+        index["entries"].append({**entry, "proposal": entry["proposal"][:1000], "seq": row_seq,
+                                 "change_seq": next_change, "revs": revs})
         index["entries"].sort(key=lambda e: (str(e.get("recorded_at") or ""),
                                              str(e.get("entry_id") or "")))
         index["entries"] = index["entries"][-MAX_INDEX_ENTRIES:]
@@ -407,28 +474,36 @@ class MemoryService:
         readable = [e for e in index_entries if self.can_read(e, unit)]
         if since:
             key = tuple(str(since).split("|", 1) + [""])[:2]
-            cursor_seq = None
-            cursor_id = str(since).split("|", 1)[1] if "|" in str(since) else None
-            for e in index_entries:
-                if cursor_id is not None and e.get("entry_id") == cursor_id \
-                        and isinstance(e.get("seq"), int):
-                    cursor_seq = e["seq"]
-                    break
-            if cursor_seq is None:
-                for e in index_entries:
-                    if (f"{e.get('recorded_at')}|{e.get('entry_id')}" == str(since)
-                            and isinstance(e.get("seq"), int)):
-                        cursor_seq = e["seq"]
-                        break
-            if cursor_seq is not None:
-                # Entries that carry a seq are new since the cursor if their seq
-                # is higher, whatever their recorded_at. Legacy rows without a
-                # seq keep the recorded_at ordering.
+            cursor_pos = None
+            parsed = _parse_cursor(since)
+            cursor_id = parsed[1]
+            cursor_entry = None
+            if cursor_id:
+                cursor_entry = next((e for e in index_entries if e.get("entry_id") == cursor_id), None)
+            if cursor_entry is None:
+                cursor_entry = next((e for e in index_entries
+                                     if f"{e.get('recorded_at')}|{e.get('entry_id')}" == str(since)), None)
+            if parsed[2] is not None:
+                # Change-tracking cursor: carries the change position the
+                # reader had reached, so a later edit of the cursor entry
+                # itself is still delivered.
+                cursor_pos = (parsed[2], cursor_id or "")
+            elif cursor_entry is not None and _change_of(cursor_entry) is not None:
+                cursor_pos = (_legacy_cursor_change(cursor_entry, key[0]),
+                              str(cursor_entry.get("entry_id") or ""))
+            if cursor_pos is not None:
+                # An entry is new since the cursor if its change position
+                # (latest write or edit) is after the cursor's position; equal
+                # positions are ordered by entry_id so rows that share a
+                # sequence are never skipped, even with limit 1. Legacy rows
+                # without a seq keep the recorded_at ordering.
                 readable = [e for e in readable
-                            if (e["seq"] > cursor_seq if isinstance(e.get("seq"), int)
+                            if ((_change_of(e), str(e.get("entry_id") or "")) > cursor_pos
+                                if _change_of(e) is not None
                                 else (str(e.get("recorded_at") or ""),
                                       str(e.get("entry_id") or "")) > key)]
-                readable.sort(key=lambda e: (e["seq"] if isinstance(e.get("seq"), int) else -1))
+                readable.sort(key=lambda e: ((_change_of(e), str(e.get("entry_id") or ""))
+                                             if _change_of(e) is not None else (-1, "")))
             else:
                 readable = [e for e in readable
                             if (str(e.get("recorded_at") or ""),
@@ -439,9 +514,14 @@ class MemoryService:
             page = readable[:limit]
         else:
             page = readable[-limit:]
-        cursor = (f"{page[-1].get('recorded_at')}|{page[-1].get('entry_id')}"
-                  if page else since)
-        page = [{k: v for k, v in e.items() if k != "seq"} for e in page]
+        if page:
+            last = page[-1]
+            cursor = f"{last.get('recorded_at')}|{last.get('entry_id')}"
+            if _change_of(last) is not None:
+                cursor += f"|c{_change_of(last)}"
+        else:
+            cursor = since
+        page = [{k: v for k, v in e.items() if k not in _INTERNAL_FIELDS} for e in page]
         return {**base, "switch": "on", "entries": page, "count": len(page),
                 "readable_total": len(readable), "next_cursor": cursor}
 
@@ -465,7 +545,7 @@ class MemoryService:
         chosen = [e for _, _, e in scored[:max(1, min(10, int(max_entries)))]]
         chosen.sort(key=lambda e: (str(e.get("recorded_at") or ""),
                                    str(e.get("entry_id") or "")))
-        chosen = [{k: v for k, v in e.items() if k != "seq"} for e in chosen]
+        chosen = [{k: v for k, v in e.items() if k not in _INTERNAL_FIELDS} for e in chosen]
         return {"ok": True, "entries": chosen, "durable": True,
                 "authenticated": bool(unit.get("authenticated")),
                 "role": unit["role"], "unit_id": unit["unit_id"]}

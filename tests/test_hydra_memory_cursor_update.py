@@ -91,6 +91,15 @@ def poll_all(s, unit, cursor, limit=10):
     return seen
 
 
+def poll_cursor(s, unit, cursor, limit=10):
+    for _ in range(10):
+        page = s.feed(unit, since=cursor, limit=limit)
+        if not page["entries"] or page["next_cursor"] == cursor:
+            break
+        cursor = page["next_cursor"]
+    return cursor
+
+
 def seqs(d):
     return {e["entry_id"]: e.get("seq") for e in d.get_json(m.INDEX_PATH)["entries"]}
 
@@ -101,7 +110,7 @@ class CursorUpdateTests(unittest.TestCase):
         s = m.MemoryService(d)
         s.write_entry(A, {"entry_id": "x", "proposal": "x v1", "visibility": "public", "recorded_at": TS})
         cur = s.feed(A)["next_cursor"]
-        self.assertEqual(cur, TS + "|x")
+        self.assertEqual(cur, TS + "|x|c1")  # cursor carries the change position
         s.write_entry(B, {"entry_id": "y", "proposal": "y", "visibility": "public", "recorded_at": "2026-12-30T10:01:00+00:00"})
         upd = {"entry_id": "x", "proposal": "x v2", "visibility": "public"}
         if update_recorded_at:
@@ -117,9 +126,13 @@ class CursorUpdateTests(unittest.TestCase):
         self.assertIn("y", seen, "y must not be skipped")
         self.assertIn("z", seen)
         self.assertEqual(len(seen), len(set(seen)), f"duplicates: {seen}")
-        self.assertEqual(sorted(seen), ["y", "z"])
+        # Jan 1, 2027 fix: the edit of x, which this reader already received,
+        # is now delivered incrementally too, exactly once.
+        self.assertEqual(sorted(seen), ["x", "y", "z"])
         rows = [e for e in d.get_json(m.INDEX_PATH)["entries"] if e["entry_id"] == "x"]
         self.assertEqual(len(rows), 1)
+        end = poll_cursor(s, A, cur)
+        self.assertEqual(s.feed(A, since=end, limit=10)["entries"], [], "edit delivered once")
         self.assertEqual(rows[0]["proposal"], "x v2")
 
     def test_update_cursor_entry_same_recorded_at(self):
@@ -134,7 +147,9 @@ class CursorUpdateTests(unittest.TestCase):
     def test_update_cursor_entry_paged_limit_1(self):
         d, s, cur = self.scenario(None)
         seen = poll_all(s, A, cur, limit=1)
-        self.assertEqual(sorted(seen), ["y", "z"])
+        # Jan 1, 2027 fix: the edit of x, which this reader already received,
+        # is now delivered incrementally too, exactly once.
+        self.assertEqual(sorted(seen), ["x", "y", "z"])
         self.assertEqual(len(seen), len(set(seen)))
 
     def test_backdated_new_entry_still_delivered(self):

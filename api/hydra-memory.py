@@ -122,28 +122,35 @@ class BlobBackend:
         from vercel import blob
 
         async def _get():
+            # Consistent read: memory must reflect the latest write, not a
+            # CDN-cached copy (measured Dec 28: feed lagged). Python SDK
+            # 0.13.8 has no use_cache option, so the old use_cache=False call
+            # raised TypeError and silently fell back to cached reads. A
+            # cached read of the lock pathname can return the previous lock
+            # (or a cached 404) for up to 60 seconds, which made the writer
+            # decide its own fresh lock was lost (live failures Jan 1-2, 2027).
+            # The metadata endpoint is not CDN-cached: it says whether the
+            # blob exists now and gives its current URL and ETag. The body is
+            # then read with cache=0, which bypasses the CDN cache.
             try:
-                # Consistent read: memory must reflect the latest write,
-                # not a CDN-cached index (measured Dec 28: feed lagged).
-                try:
-                    result = await blob.get_blob(path, access="private",
-                                                 use_cache=False)
-                except TypeError:
-                    result = await blob.get_blob(path, access="private")
+                head = await blob.head_blob(path)
             except Exception as e:  # BlobNotFoundError and friends
                 if "not" in type(e).__name__.lower() or "404" in str(e):
-                    return None
+                    return (None, None) if with_etag else None
+                raise
+            url = getattr(head, "url", None) or path
+            target = url + ("&" if "?" in url else "?") + "cache=0" if url != path else path
+            # No fallback to a plain (cacheable) read: a stale lock read is
+            # worse than a failed request that the caller can retry.
+            try:
+                result = await blob.get_blob(target, access="private")
+            except Exception as e:  # BlobNotFoundError and friends
+                if "not" in type(e).__name__.lower() or "404" in str(e):
+                    return (None, None) if with_etag else None
                 raise
             value = json.loads(result.body.decode("utf-8"))
             if with_etag:
-                etag = getattr(result.metadata, "etag", None)
-                if not etag:
-                    # The GET ETag header is optional in SDK 0.13.8; the
-                    # metadata endpoint returns a required etag field.
-                    try:
-                        etag = (await blob.head_blob(path)).etag
-                    except Exception:
-                        etag = None
+                etag = getattr(head, "etag", None) or getattr(result.metadata, "etag", None)
                 return value, etag or None
             return value
 

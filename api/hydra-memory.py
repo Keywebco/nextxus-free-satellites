@@ -140,15 +140,10 @@ class BlobBackend:
                 raise
             url = getattr(head, "url", None) or path
             target = url + ("&" if "?" in url else "?") + "cache=0" if url != path else path
+            # No fallback to a plain (cacheable) read: a stale lock read is
+            # worse than a failed request that the caller can retry.
             try:
-                try:
-                    result = await blob.get_blob(target, access="private")
-                except Exception as e:
-                    if target != path and not ("not" in type(e).__name__.lower() or "404" in str(e)):
-                        # cache=0 refused: fall back to a plain read.
-                        result = await blob.get_blob(path, access="private")
-                    else:
-                        raise
+                result = await blob.get_blob(target, access="private")
             except Exception as e:  # BlobNotFoundError and friends
                 if "not" in type(e).__name__.lower() or "404" in str(e):
                     return (None, None) if with_etag else None
